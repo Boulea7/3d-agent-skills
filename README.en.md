@@ -1,6 +1,6 @@
 # 3D Agent Skills
 
-[中文](README.md) · [English](README.en.md) · [Install](docs/install.md) · [Evaluation](docs/evaluation.md)
+[中文](README.md) · [English](README.en.md) · [日本語](README.ja.md) · [Install](docs/install.md) · [Evaluation](docs/evaluation.md)
 
 A compact workflow for Codex, Claude Code, Antigravity, and similar Agents to deliver editable 3D work instead of a single attractive render.
 
@@ -62,6 +62,7 @@ When Blender, the target engine, references, or runtime access are missing, list
 - [Geometry, materials, lighting, and camera workshops](docs/workshop/geometry.md)
 - [Model, paper, and community evidence](docs/research/benchpapers.md)
 - [Bilingual prompt cards](docs/prompt-cards.md)
+- [Multi-model comparison](docs/multimodel-evaluation.md)
 - [Install paths](docs/install.md)
 
 ## Reproducible examples
@@ -72,6 +73,7 @@ When Blender, the target engine, references, or runtime access are missing, list
 - [`examples/failures`](examples/failures) three deterministic failures without Blender
 - [`examples/export-audit`](examples/export-audit) clean-process GLB readback checks
 - [`examples/evaluation`](examples/evaluation) one failure record for the six evaluation cards
+- [`examples/blender-failures`](examples/blender-failures) five real Blender failure and repair paths
 
 These are verification exercises, not manufacturing or safety certification. The enamel GLB passes Khronos glTF Validator with zero errors, and public PNG metadata has been scrubbed.
 
@@ -83,4 +85,4 @@ Official material, papers, public run logs, community posts, and author claims a
 
 Original code, Skills, docs, and examples use MIT. The repository excludes the Bilibili source video, a full line-by-line transcript, personal logs, credentials, and external assets. Submit reproducible tasks, input limits, versions, verification commands, failure cases, and evidence links in [CONTRIBUTING.md](CONTRIBUTING.md).
 
-Current public version `v0.1.0`.
+Current public version `v0.3.0`.

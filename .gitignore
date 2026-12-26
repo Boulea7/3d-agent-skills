@@ -9,3 +9,6 @@ __pycache__/
 /examples/calibration/render/
 /dist/
 node_modules/
+
+# Blender failure fixture outputs
+examples/blender-failures/*/out/*.blend
