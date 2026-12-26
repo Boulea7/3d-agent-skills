@@ -73,7 +73,7 @@ python3 install.py antigravity
 - [`examples/export-audit`](examples/export-audit) 干净进程回读 GLB 的交付检查
 - [`examples/evaluation`](examples/evaluation) 六张评测卡的一份失败记录
 
-样例是验证练习，不是制造或安全认证。GLB 和 PNG 已通过 Khronos glTF Validator 零错误检查。
+样例是验证练习，不是制造或安全认证。搪瓷样例的 GLB 已通过 Khronos glTF Validator 零错误检查，公开 PNG 已清理元数据。
 
 ## 研究边界
 

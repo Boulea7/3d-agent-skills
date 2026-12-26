@@ -73,7 +73,7 @@ When Blender, the target engine, references, or runtime access are missing, list
 - [`examples/export-audit`](examples/export-audit) clean-process GLB readback checks
 - [`examples/evaluation`](examples/evaluation) one failure record for the six evaluation cards
 
-These are verification exercises, not manufacturing or safety certification. The GLB and PNG outputs pass Khronos glTF Validator with zero errors.
+These are verification exercises, not manufacturing or safety certification. The enamel GLB passes Khronos glTF Validator with zero errors, and public PNG metadata has been scrubbed.
 
 ## Evidence boundary
 
