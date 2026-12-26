@@ -56,6 +56,7 @@ build-3d を使ってこのラジオを読み取り専用で検証してくだ�
 - [中国語と英語のプロンプトカード](docs/prompt-cards.md)
 - [モデル、論文、コミュニティの証拠](docs/research/benchpapers.md)
 - [多モデル比較評価](docs/multimodel-evaluation.md)
+- [実公開ランと証拠の境界](docs/research/real-runs.md)
 
 ## 再現可能なサンプル
 
@@ -66,6 +67,7 @@ build-3d を使ってこのラジオを読み取り専用で検証してくだ�
 - [`examples/export-audit`](examples/export-audit) クリーンプロセスでの GLB 再読込検査
 - [`examples/evaluation`](examples/evaluation) 六つの評価カードの失敗記録
 - [`examples/blender-failures`](examples/blender-failures) Blender 5.x で再現できる五つの失敗と修復経路
+- [`examples/blender-tasks/desk-lamp`](examples/blender-tasks/desk-lamp) 編集、PBR、照明、GLB 再読込を再現できるタスク
 
 サンプルは検証用であり、製造認証や安全認証ではありません。外部資料、Bilibili の動画、完全な逐語転写、認証情報は含みません。
 
@@ -73,4 +75,4 @@ build-3d を使ってこのラジオを読み取り専用で検証してくだ�
 
 オリジナルのコード、Skill、ドキュメント、サンプルは MIT です。再現可能なタスク、入力制限、バージョン、検証コマンド、失敗例、証拠リンクを歓迎します。詳細は [`CONTRIBUTING.md`](CONTRIBUTING.md) を参照してください。
 
-現在の公開版は `v0.3.0` です。
+現在の公開版は `v0.4.0` です。

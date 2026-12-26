@@ -1,0 +1,224 @@
+{
+  "schema_version": 1,
+  "title": "Observed BlenderBench run metadata",
+  "task": {
+    "id": "corgi-beach-ball-v2",
+    "title": "Corgi vs. beach ball v2",
+    "source_url": "https://blenderbench.realityreprojector.com/tasks/corgi-beach-ball"
+  },
+  "comparison_warning": "Metadata is real public run evidence. hard_checks is null because this import did not inspect editable artifacts.",
+  "records": [
+    {
+      "record_type": "public_run_metadata",
+      "task": {
+        "id": "corgi-beach-ball-v2",
+        "title": "Corgi vs. beach ball v2",
+        "source_url": "https://blenderbench.realityreprojector.com/tasks/corgi-beach-ball"
+      },
+      "run": {
+        "model_id": "GPT-6 Astra",
+        "run_date": "2026-12-15",
+        "cost_usd": 4.09,
+        "duration_seconds": 1460.0,
+        "tool_calls": 27,
+        "turns": 28,
+        "visible_image_call_labels": 8,
+        "mode_url": "https://blenderbench.realityreprojector.com/models/gpt-6-astra",
+        "run_url": "https://blenderbench.realityreprojector.com/runs/corgi-beach-ball__gpt-6-astra-think-xhigh__r1__20261215-165032"
+      },
+      "provenance": {
+        "source_csv": "docs/research/corgi.csv",
+        "source_kind": "public_site_observation",
+        "site_status": "ok",
+        "evidence_level": "C"
+      },
+      "hard_checks": null,
+      "unmeasured": [
+        "editable_geometry",
+        "topology",
+        "material_channel_links",
+        "clean_reopen",
+        "unseen_view",
+        "manufacturing_or_animation_gates"
+      ]
+    },
+    {
+      "record_type": "public_run_metadata",
+      "task": {
+        "id": "corgi-beach-ball-v2",
+        "title": "Corgi vs. beach ball v2",
+        "source_url": "https://blenderbench.realityreprojector.com/tasks/corgi-beach-ball"
+      },
+      "run": {
+        "model_id": "GPT-6.2 Astra",
+        "run_date": "2026-11-30",
+        "cost_usd": 2.82,
+        "duration_seconds": 1410.0,
+        "tool_calls": 35,
+        "turns": 36,
+        "visible_image_call_labels": 7,
+        "mode_url": "https://blenderbench.realityreprojector.com/models/gpt-6.2-astra",
+        "run_url": "https://blenderbench.realityreprojector.com/runs/corgi-beach-ball__gpt-6.2-astra-think-xhigh__r1__20261130-114652"
+      },
+      "provenance": {
+        "source_csv": "docs/research/corgi.csv",
+        "source_kind": "public_site_observation",
+        "site_status": "ok",
+        "evidence_level": "C"
+      },
+      "hard_checks": null,
+      "unmeasured": [
+        "editable_geometry",
+        "topology",
+        "material_channel_links",
+        "clean_reopen",
+        "unseen_view",
+        "manufacturing_or_animation_gates"
+      ]
+    },
+    {
+      "record_type": "public_run_metadata",
+      "task": {
+        "id": "corgi-beach-ball-v2",
+        "title": "Corgi vs. beach ball v2",
+        "source_url": "https://blenderbench.realityreprojector.com/tasks/corgi-beach-ball"
+      },
+      "run": {
+        "model_id": "GPT-6.3 Astra",
+        "run_date": "2026-12-12",
+        "cost_usd": 4.56,
+        "duration_seconds": 1430.0,
+        "tool_calls": 89,
+        "turns": 90,
+        "visible_image_call_labels": 27,
+        "mode_url": "https://blenderbench.realityreprojector.com/models/gpt-6.3-astra",
+        "run_url": "https://blenderbench.realityreprojector.com/runs/corgi-beach-ball__gpt-6.3-astra-think-xhigh__r1__20261212-210558"
+      },
+      "provenance": {
+        "source_csv": "docs/research/corgi.csv",
+        "source_kind": "public_site_observation",
+        "site_status": "ok",
+        "evidence_level": "C"
+      },
+      "hard_checks": null,
+      "unmeasured": [
+        "editable_geometry",
+        "topology",
+        "material_channel_links",
+        "clean_reopen",
+        "unseen_view",
+        "manufacturing_or_animation_gates"
+      ]
+    },
+    {
+      "record_type": "public_run_metadata",
+      "task": {
+        "id": "corgi-beach-ball-v2",
+        "title": "Corgi vs. beach ball v2",
+        "source_url": "https://blenderbench.realityreprojector.com/tasks/corgi-beach-ball"
+      },
+      "run": {
+        "model_id": "Claude Opus 5.5",
+        "run_date": "2026-12-18",
+        "cost_usd": 6.12,
+        "duration_seconds": 1746.0,
+        "tool_calls": 72,
+        "turns": 55,
+        "visible_image_call_labels": 18,
+        "mode_url": "https://blenderbench.realityreprojector.com/models/opus-5.5",
+        "run_url": "https://blenderbench.realityreprojector.com/runs/corgi-beach-ball__claude-opus-5.5-think-xhigh__r1__20261218-222647"
+      },
+      "provenance": {
+        "source_csv": "docs/research/corgi.csv",
+        "source_kind": "public_site_observation",
+        "site_status": "ok",
+        "evidence_level": "C"
+      },
+      "hard_checks": null,
+      "unmeasured": [
+        "editable_geometry",
+        "topology",
+        "material_channel_links",
+        "clean_reopen",
+        "unseen_view",
+        "manufacturing_or_animation_gates"
+      ]
+    },
+    {
+      "record_type": "public_run_metadata",
+      "task": {
+        "id": "corgi-beach-ball-v2",
+        "title": "Corgi vs. beach ball v2",
+        "source_url": "https://blenderbench.realityreprojector.com/tasks/corgi-beach-ball"
+      },
+      "run": {
+        "model_id": "Claude Opus 5.6",
+        "run_date": "2026-12-22",
+        "cost_usd": 4.21,
+        "duration_seconds": 1862.0,
+        "tool_calls": 89,
+        "turns": 40,
+        "visible_image_call_labels": 36,
+        "mode_url": "https://blenderbench.realityreprojector.com/models/opus-5.6",
+        "run_url": "https://blenderbench.realityreprojector.com/runs/corgi-beach-ball__claude-opus-5.6-think-xhigh__r1__20261222-005430"
+      },
+      "provenance": {
+        "source_csv": "docs/research/corgi.csv",
+        "source_kind": "public_site_observation",
+        "site_status": "ok",
+        "evidence_level": "C"
+      },
+      "hard_checks": null,
+      "unmeasured": [
+        "editable_geometry",
+        "topology",
+        "material_channel_links",
+        "clean_reopen",
+        "unseen_view",
+        "manufacturing_or_animation_gates"
+      ]
+    }
+  ],
+  "summary": [
+    {
+      "model_id": "Claude Opus 5.5",
+      "records": 1,
+      "cost_usd_median": 6.12,
+      "duration_seconds_median": 1746.0,
+      "tool_calls_median": 72,
+      "turns_median": 55
+    },
+    {
+      "model_id": "Claude Opus 5.6",
+      "records": 1,
+      "cost_usd_median": 4.21,
+      "duration_seconds_median": 1862.0,
+      "tool_calls_median": 89,
+      "turns_median": 40
+    },
+    {
+      "model_id": "GPT-6 Astra",
+      "records": 1,
+      "cost_usd_median": 4.09,
+      "duration_seconds_median": 1460.0,
+      "tool_calls_median": 27,
+      "turns_median": 28
+    },
+    {
+      "model_id": "GPT-6.2 Astra",
+      "records": 1,
+      "cost_usd_median": 2.82,
+      "duration_seconds_median": 1410.0,
+      "tool_calls_median": 35,
+      "turns_median": 36
+    },
+    {
+      "model_id": "GPT-6.3 Astra",
+      "records": 1,
+      "cost_usd_median": 4.56,
+      "duration_seconds_median": 1430.0,
+      "tool_calls_median": 89,
+      "turns_median": 90
+    }
+  ]
+}

@@ -63,6 +63,7 @@ When Blender, the target engine, references, or runtime access are missing, list
 - [Model, paper, and community evidence](docs/research/benchpapers.md)
 - [Bilingual prompt cards](docs/prompt-cards.md)
 - [Multi-model comparison](docs/multimodel-evaluation.md)
+- [Real public runs and evidence boundary](docs/research/real-runs.md)
 - [Install paths](docs/install.md)
 
 ## Reproducible examples
@@ -74,6 +75,7 @@ When Blender, the target engine, references, or runtime access are missing, list
 - [`examples/export-audit`](examples/export-audit) clean-process GLB readback checks
 - [`examples/evaluation`](examples/evaluation) one failure record for the six evaluation cards
 - [`examples/blender-failures`](examples/blender-failures) five real Blender failure and repair paths
+- [`examples/blender-tasks/desk-lamp`](examples/blender-tasks/desk-lamp) repeatable edit, PBR, lighting, and GLB readback task
 
 These are verification exercises, not manufacturing or safety certification. The enamel GLB passes Khronos glTF Validator with zero errors, and public PNG metadata has been scrubbed.
 
@@ -85,4 +87,4 @@ Official material, papers, public run logs, community posts, and author claims a
 
 Original code, Skills, docs, and examples use MIT. The repository excludes the Bilibili source video, a full line-by-line transcript, personal logs, credentials, and external assets. Submit reproducible tasks, input limits, versions, verification commands, failure cases, and evidence links in [CONTRIBUTING.md](CONTRIBUTING.md).
 
-Current public version `v0.3.0`.
+Current public version `v0.4.0`.
