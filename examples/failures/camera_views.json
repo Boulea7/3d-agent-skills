@@ -1,0 +1,9 @@
+{
+  "units": "mm",
+  "views": {
+    "front": {"visible_parts": ["shell", "speaker", "knob"], "passes": true},
+    "rear": {"visible_parts": ["shell"], "passes": true},
+    "bottom": {"visible_parts": ["shell"], "ground_clearance": 0, "passes": true}
+  },
+  "required": {"rear": ["cable"], "bottom_min_clearance": 3}
+}

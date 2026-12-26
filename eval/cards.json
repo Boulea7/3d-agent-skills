@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "title": "3D Agent minimum reproducible cards",
+  "cards": [
+    {
+      "id": "from_zero_prop",
+      "title": "From-zero prop",
+      "checks": ["silhouette", "negative_space", "distinctive_feature", "unseen_view", "editable_objects"]
+    },
+    {
+      "id": "local_edit",
+      "title": "Local edit with invariants",
+      "checks": ["requested_change", "invariants_preserved", "old_camera_preserved", "reopen_ok"]
+    },
+    {
+      "id": "pbr_lighting",
+      "title": "PBR and directional lighting",
+      "checks": ["base_color_linked", "roughness_varies", "normal_linked", "metallic_semantic", "key_light_directional", "reflection_evidence"]
+    },
+    {
+      "id": "clean_export",
+      "title": "Clean export and readback",
+      "checks": ["units", "axis", "mesh", "material_channels", "texture_paths", "clean_reopen"]
+    },
+    {
+      "id": "manufacturing_gate",
+      "title": "Manufacturing gate",
+      "checks": ["section_view", "minimum_thickness", "closed_volume", "hole_spacing", "trial_fit"]
+    },
+    {
+      "id": "animation_gate",
+      "title": "Animation gate",
+      "checks": ["start_pose", "mid_pose", "end_pose", "occlusion_frame", "unseen_camera"]
+    }
+  ]
+}

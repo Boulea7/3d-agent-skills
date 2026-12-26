@@ -1,5 +1,7 @@
 # Write the instruction the next agent will actually receive
 
+For compact Chinese and English copy-paste cards, see [`docs/prompt-cards.md`](../../../docs/prompt-cards.md).
+
 **Idea** — A harbor radio after rain.
 
 > Make an editable Blender prop for a close shot of a harbor radio. Assume a 25 cm case. Keep the large speaker on the left and a single bright dial on the right. The handle must clear the case. Show a clay front and a low rear view. Fix floating feet before shading. Keep the painted shell mostly clean. Use a narrow worn patch at the latch. Let a cool sky and one warm dock lamp reflect in the wet stone. Save the source, reopen it, turn the dial and show the same two views. Report any test you could not run.

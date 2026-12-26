@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "cases": [
+    {
+      "id": "floating-intersecting",
+      "title": "悬空和穿插",
+      "artifact": "radio_front.json",
+      "failure": "speaker appears 12 mm above the shell and the knob enters the shell by 4 mm",
+      "signals": ["contact_gap", "intersection"]
+    },
+    {
+      "id": "constant-pbr",
+      "title": "常数材质",
+      "artifact": "enamel_material.json",
+      "failure": "roughness, metallic and normal are constants even though the brief asks for chipped enamel",
+      "signals": ["constant_roughness", "missing_normal_map"]
+    },
+    {
+      "id": "hero-camera-only",
+      "title": "只对主视图成立",
+      "artifact": "camera_views.json",
+      "failure": "the front view passes while the rear has a missing cable and the bottom has zero clearance",
+      "signals": ["unseen_side", "clearance"]
+    }
+  ]
+}

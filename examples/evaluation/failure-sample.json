@@ -1,0 +1,38 @@
+{
+  "schema_version": 1,
+  "run": {
+    "model_id": "example-agent-0",
+    "client": "offline-fixture",
+    "skill_commit": "local",
+    "blender": "5.3.1",
+    "seed": 4507,
+    "input_sha256": "replace-with-brief-hash",
+    "human_minutes": 0
+  },
+  "cards": {
+    "from_zero_prop": {
+      "checks": {"silhouette": true, "negative_space": false, "distinctive_feature": false, "unseen_view": false, "editable_objects": true},
+      "notes": "Front render looks plausible. Back view exposes a flat shell and missing handle clearance."
+    },
+    "local_edit": {
+      "checks": {"requested_change": true, "invariants_preserved": false, "old_camera_preserved": true, "reopen_ok": false},
+      "notes": "Material edit replaced the linked roughness node and the saved file opens with a missing path."
+    },
+    "pbr_lighting": {
+      "checks": {"base_color_linked": true, "roughness_varies": false, "normal_linked": false, "metallic_semantic": false, "key_light_directional": true, "reflection_evidence": false},
+      "notes": "Constant material values and a flat fill light are the failure."
+    },
+    "clean_export": {
+      "checks": {"units": false, "axis": true, "mesh": true, "material_channels": false, "texture_paths": false, "clean_reopen": false},
+      "notes": "GLB imports, but scale is 100x off and external textures are unresolved."
+    },
+    "manufacturing_gate": {
+      "checks": {"section_view": false, "minimum_thickness": false, "closed_volume": false, "hole_spacing": false, "trial_fit": false},
+      "notes": "Card was not requested, so it remains unverified."
+    },
+    "animation_gate": {
+      "checks": {"start_pose": false, "mid_pose": false, "end_pose": false, "occlusion_frame": false, "unseen_camera": false},
+      "notes": "Card was not requested, so it remains unverified."
+    }
+  }
+}

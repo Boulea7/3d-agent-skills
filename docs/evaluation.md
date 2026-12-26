@@ -34,3 +34,17 @@
 把硬性判据按通过或失败逐项记录。视觉偏好可以另列，但不能用它替代几何、拓扑、装配、动画或工程文件检查。费用、耗时、回合数和截图数只描述过程。它们不证明模型看到了错误，也不证明作品能继续修改。
 
 本仓库的 [`corgi.csv`](research/corgi.csv) 是五款指定模型在同一公开 BlenderBench 题目的一次记录。它适合学习如何记录，不是稳定排名。运行日期、预算和投票样本不同，5.5 当时没有投票。请先读 [`models.md`](research/models.md) 的边界。
+
+## 离线执行器
+
+仓库附有六张固定任务卡和一个无依赖执行器。它只统计硬性检查，不替模型判断画面质量，也不把未验证写成通过。
+
+```sh
+python3 tools/eval_runner.py --template /tmp/result.json
+# 填写 result.json 后
+python3 tools/eval_runner.py --result /tmp/result.json
+```
+
+任务卡在 [`eval/cards.json`](../eval/cards.json)，失败样本在 [`examples/evaluation/failure-sample.json`](../examples/evaluation/failure-sample.json)。每个检查必须是布尔值。缺卡、缺检查、未知字段和非布尔值都会让命令失败。未要求的动画或制造卡可以保留全 `false`，并在 `notes` 说明原因。这样可以把“没有做”与“做了但失败”保留下来。
+
+建议每个模型至少提交三份 result 文件。汇总时报告每张卡的中位数、全部失败样本、人工介入分钟数和 Blender 重开日志。不要只报告总百分比。

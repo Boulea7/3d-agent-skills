@@ -1,0 +1,10 @@
+{
+  "material": "Blue Enamel",
+  "brief_requires": ["base_color_map", "roughness_variation", "metallic_variation", "normal_map"],
+  "nodes": {
+    "base_color": {"type": "image", "path": "color.png"},
+    "roughness": {"type": "value", "value": 0.28},
+    "metallic": {"type": "value", "value": 0.82},
+    "normal": {"type": "none"}
+  }
+}
