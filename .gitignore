@@ -1,0 +1,11 @@
+.DS_Store
+__pycache__/
+*.py[cod]
+*.blend[0-9]*
+.venv/
+/examples/radio/render/
+/examples/radio/preview/
+.ruff_cache/
+/examples/calibration/render/
+/dist/
+node_modules/

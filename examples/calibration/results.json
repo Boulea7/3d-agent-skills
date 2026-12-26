@@ -1,0 +1,49 @@
+{
+  "blender": "5.3.1",
+  "transform": "Standard",
+  "resolution": [
+    1920,
+    1080
+  ],
+  "tests": [
+    {
+      "png": "lens35-z0.png",
+      "lens_mm": 35,
+      "z_m": 0,
+      "width_px": [
+        280,
+        140
+      ],
+      "sRGB8": [
+        118,
+        162
+      ]
+    },
+    {
+      "png": "lens70-z0.png",
+      "lens_mm": 70,
+      "z_m": 0,
+      "width_px": [
+        560,
+        280
+      ],
+      "sRGB8": [
+        118,
+        162
+      ]
+    },
+    {
+      "png": "lens70-z2.png",
+      "lens_mm": 70,
+      "z_m": 2,
+      "width_px": [
+        280,
+        187
+      ],
+      "sRGB8": [
+        118,
+        162
+      ]
+    }
+  ]
+}

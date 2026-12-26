@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="zh-Hans">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>雨后港口 · 3D Agent Skills</title>
+<style>
+  :root { --peel:#ffa36d; --ink:#f5f1e6; --hint:#b4c2c2; --line:#34494d; --split:44%; }
+  * { box-sizing:border-box }
+  body { margin:0; background:#0d1d21; color:var(--ink); font:16px/1.6 system-ui,"PingFang SC",sans-serif }
+  main { width:min(1320px,94%); margin:auto; padding:24px 0 }
+  header,footer,nav,.pair { display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap }
+  header { padding-bottom:18px; border-bottom:1px solid var(--line) }
+  header strong { font-size:16px; letter-spacing:.04em }
+  header strong::before { content:""; display:inline-block; width:12px; height:12px; margin-right:10px;
+    border-radius:50%; background:#f9793e; box-shadow:0 0 0 4px #f9793e21 }
+  small,.key,footer { color:var(--hint); font:13px/1.65 ui-monospace,monospace; letter-spacing:.045em }
+  a { color:inherit; text-underline-offset:4px }
+  article { display:grid; grid-template-columns:minmax(0,1fr) 318px; gap:36px; align-items:center; padding:32px 0 }
+  aside { grid-area:1 / 2 }
+  h1 { font-size:clamp(29px,2.5vw,41px); letter-spacing:-.03em; line-height:1.23; margin:7px 0 16px }
+  .key, a:hover { color:var(--peel) }
+  p { margin:0 0 18px; color:var(--hint) }
+  button { background:none; border:1px solid var(--line); color:inherit; padding:10px 6px; border-radius:7px;
+    font:inherit; line-height:1.4; cursor:pointer; font-size:15px }
+  button:hover { border-color:var(--peel) }
+  button[aria-pressed=true] { color:#172528; background:var(--peel); border-color:var(--peel); font-weight:660 }
+  nav { display:grid; grid-template-columns:1fr 1fr; gap:8px }
+  nav button:first-child, nav button:last-child { grid-column:span 2 }
+  figure { grid-area:1 / 1; margin:0; min-width:0 }
+  .pair { letter-spacing:.02em; margin-bottom:10px; font-size:14px }
+  .pair b { color:var(--peel); font:14px ui-monospace,monospace; padding-right:6px }
+  #frame { position:relative; background:#243539; border-radius:10px; aspect-ratio:8 / 5; overflow:hidden; isolation:isolate }
+  #frame:focus-within,button:focus-visible { outline:3px solid white; outline-offset:3px }
+  img { position:absolute; inset:0; width:100%; height:100%; user-select:none }
+  #left { clip-path:inset(0 calc(100% - var(--split)) 0 0) }
+  #seam { position:absolute; top:0; bottom:0; left:var(--split); width:2px; margin-left:-1px;
+    background:white; box-shadow:0 1px 5px #0006; pointer-events:none }
+  #seam::after { content:"‹  ›"; white-space:pre; display:grid; place-items:center; position:absolute; left:50%; top:49%;
+    transform:translate(-50%,-50%); width:38px; height:38px; border-radius:50%; background:white; box-shadow:0 2px 16px #0005;
+    color:#172326; font:700 21px/1 system-ui }
+  input { position:absolute; opacity:0; cursor:ew-resize; top:0; left:-8px; width:calc(100% + 16px); height:100%;
+    touch-action:pan-y; margin:0 }
+  figcaption { display:flex; align-items:baseline; gap:14px; margin-top:16px; min-height:52px }
+  figcaption strong { color:var(--peel); flex-shrink:0 }
+  #tip { font-size:14px; color:var(--hint); margin-top:14px }
+  footer { border-top:1px solid var(--line); padding-top:16px; letter-spacing:0 }
+  [hidden] { display:none!important }
+  @media(max-width:930px) {
+    article { display:flex; flex-direction:column; align-items:stretch; gap:18px; padding:19px 0 }
+    aside { display:contents }
+    header { padding-bottom:12px }
+    #heading { order:1 }
+    #heading p { margin:0; font-size:14px }
+    h1 { font-size:29px; margin:2px 0 6px }
+    figure { order:2 }
+    nav { order:3; grid-template-columns:repeat(3,1fr) }
+    nav button:first-child,nav button:last-child { grid-column:span 1 }
+    #tip { order:4; margin:0 }
+    figcaption { gap:10px; min-height:0; margin-top:12px; font-size:15px }
+    .pair { font-size:13px; gap:5px }
+    small,footer { font-size:12px }
+  }
+  @media(max-width:520px) {
+    main { padding:14px 0; width:92% }
+    header strong { font-size:14px }
+    header small { font-size:11px }
+    nav button { font-size:14px; padding:11px 2px }
+    .pair b { font-size:12px; padding-right:3px }
+    .key { display:none }
+    footer { gap:5px }
+  }
+</style>
+<main>
+  <header><strong>3D Agent Skills</strong><small>HAVEN MR-7　/　01</small></header>
+  <article>
+    <aside>
+      <div id="heading">
+        <span class="key">BLENDER　/　CYCLES</span>
+        <h1>同一台收音机</h1>
+        <p>拖动分界线，看看湿石、旋钮与漆壳。四张正面图的几何、机位和曝光一致。</p>
+      </div>
+      <nav aria-label="选择对照组"></nav>
+      <div id="tip">左右方向键微调。按 Home 或 End 只看一边。最后一组换到背面，检查电池盖和提手。</div>
+    </aside>
+    <figure>
+      <div class="pair" aria-live="polite"><span id="a"></span><span id="b"></span></div>
+      <div id="frame">
+        <img id="right" alt="定向布光下的海事接收机">
+        <img id="left" alt="均匀白光下的海事接收机">
+        <div id="seam"></div>
+        <input type="range" value="44" min="0" max="100" aria-label="左图所占比例" aria-describedby="tip">
+      </div>
+      <figcaption><strong id="label">观察</strong><span id="note" aria-live="polite"></span></figcaption>
+      <noscript>请在本地浏览器启用 JavaScript，或查看同目录的五张 PNG。</noscript>
+    </figure>
+  </article>
+  <footer><span>353,798 顶点　/　53 mm　/　AgX</span>
+    <a href="https://github.com/Boulea7/3d-agent-skills/tree/main/examples/radio">复现命令、源代码与检查记录 ↗</a>
+  </footer>
+</main>
+<script>
+  // Release builds inline the five PNGs here. Source checkouts use local files.
+  const files = {"00":"00.png","01":"01.png","10":"10.png","11":"11.png","rear":"rear.png"};
+  const captions = {
+    "00":"常量材质 · 平光", "01":"常量材质 · 定向光",
+    "10":"表面纹理 · 平光", "11":"表面纹理 · 定向光", "rear":"背面 · 定向光"
+  };
+  const comparisons = [
+    ["两项一起换", "00", "11", "全景", "两边都有水珠和港灯。对照两者的可见程度，再单独切换一个因素，看看原因在哪里。"],
+    ["平光下换材质", "00", "10", "石台", "留意左前方细碎的明暗和滑过石面的亮斑。环境均匀时，一些粗糙度变化很难看见。"],
+    ["侧光下换材质", "01", "11", "反光", "固定四盏面灯。比较石台右侧蓝色反射的边界，再看顶盖。程序纹理同时驱动粗糙度、微法线和部分底色。"],
+    ["常量下换光", "00", "01", "体积", "每种材质仍用各自的常量。切换世界环境和四盏面灯，看提手内侧、机脚下方与机壳右边的亮边。"],
+    ["纹理下换光", "10", "11", "方向", "表面纹理不动。看左侧暖色和右侧天光如何落到同一块石头上，再沿旋钮找出光源方向。"],
+    ["转到背面", "rear", null, "结构", "电池盖、铭牌和散热槽是背面的独立构件。两侧各有一个侧盖。静帧无法验证提手能转或电池盖能开。"]
+  ];
+  const get = id => document.getElementById(id);
+  const slider = document.querySelector("input");
+  const buttons = [];
+  function split() {
+    get("frame").style.setProperty("--split", slider.value + "%");
+    slider.setAttribute("aria-valuetext", "左图 " + slider.value + "%");
+  }
+  function show(index) {
+    const [, left, right, label, note] = comparisons[index];
+    for (const [n,button] of buttons.entries()) button.setAttribute("aria-pressed", String(n === index));
+    for (const [slot, id] of [["a",left], ["b",right]]) {
+      const el = get(slot);
+      el.replaceChildren();
+      if (!id) continue;
+      const key = document.createElement("b");
+      key.textContent = id === "rear" ? "R" : id;
+      el.append(key, captions[id]);
+    }
+    get("right").src = files[right || left];
+    get("right").alt = captions[right || left] + "的收音机";
+    get("left").src = files[left];
+    get("left").alt = captions[left] + "的收音机";
+    slider.hidden = get("seam").hidden = get("left").hidden = !right;
+    get("label").textContent = label;
+    get("note").textContent = note;
+    split();
+  }
+  comparisons.forEach(([title],i) => {
+    const button = document.createElement("button");
+    button.textContent = title;
+    button.onclick = () => show(i);
+    buttons.push(button);
+    document.querySelector("nav").append(button);
+  });
+  slider.oninput = split;
+  show(0);
+</script>
+</html>
