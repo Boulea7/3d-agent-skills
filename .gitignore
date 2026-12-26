@@ -12,3 +12,6 @@ node_modules/
 
 # Blender failure fixture outputs
 examples/blender-failures/*/out/*.blend
+examples/blender-failures/*/fixed/
+examples/blender-tasks/*/out/
+examples/blender-tasks/*/fixed/

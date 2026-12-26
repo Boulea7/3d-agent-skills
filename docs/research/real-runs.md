@@ -14,6 +14,8 @@ python3 tools/import_blenderbench.py \
 
 这份数据可以用于比较运行过程和复核来源。它不能产生 Blender 几何、拓扑、材质通道或导出通过率。若要进入硬检查报告，必须另存目标模型的工程、统一 Blender 版本、运行本仓库的检查器，并把机器可读结果作为新的输入提交。
 
+同一仓库还收录了 [AA-3D、BlenderArena 和 BlenderWorld 的公开基准观察](public-benchmark-observations.md)。这些是论文或基准页报告值，不是 BlenderBench 运行，也不并入硬检查分数。
+
 ## 与硬检查报告分开
 
 `tools/compare_models.py` 适用于 `eval/cards.json` 的布尔检查结果。`real-blenderbench-runs.json` 适用于真实公开运行元数据。两者不能直接拼成一个分数。推荐保留以下字段

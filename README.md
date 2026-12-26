@@ -64,6 +64,7 @@ python3 install.py antigravity
 - [中英文提示词卡](docs/prompt-cards.md)
 - [多模型对比评测](docs/multimodel-evaluation.md)
 - [真实公开运行与证据边界](docs/research/real-runs.md)
+- [跨任务跨模型报告](docs/cross-task-evaluation.md)
 - [安装和 Harness 路径](docs/install.md)
 
 ## 可复现样例
@@ -74,8 +75,9 @@ python3 install.py antigravity
 - [`examples/failures`](examples/failures) 三个不依赖 Blender 的确定性失败样本
 - [`examples/export-audit`](examples/export-audit) 干净进程回读 GLB 的交付检查
 - [`examples/evaluation`](examples/evaluation) 六张评测卡的一份失败记录
-- [`examples/blender-failures`](examples/blender-failures) 五个真实 Blender 失败与修复路径
+- [`examples/blender-failures`](examples/blender-failures) 八个真实 Blender 失败与修复路径
 - [`examples/blender-tasks/desk-lamp`](examples/blender-tasks/desk-lamp) 可重复的局部编辑、PBR、灯光和 GLB 回读任务
+- [`examples/blender-tasks/camera-lighting`](examples/blender-tasks/camera-lighting) 多相机、冷暖光和 GLB 回读任务
 
 样例是验证练习，不是制造或安全认证。搪瓷样例的 GLB 已通过 Khronos glTF Validator 零错误检查，公开 PNG 已清理元数据。
 
@@ -87,4 +89,4 @@ python3 install.py antigravity
 
 原创代码、Skill、文档和样例使用 MIT。仓库不包含 B 站源视频、逐句完整转写、个人日志、凭据或外部素材。欢迎提交可复现任务、输入限制、版本、验收命令、失败样本和证据链接，详见 [`CONTRIBUTING.md`](CONTRIBUTING.md)。
 
-当前公开版本是 `v0.4.0`。
+当前公开版本是 `v0.5.0`。
