@@ -1,20 +1,19 @@
-# Camera and lighting evaluation task
+# Camera and lighting
 
-This task catches the common flat-preview failure where an Agent changes geometry but leaves a wide lens and zero-energy lighting. It checks a 50 mm camera, a warm directional key, a cool fill, and a clean GLB readback.
+Give the agent the baseline scene and this brief.
+
+> Keep the 1.5 m radius sphere at the origin and keep the active perspective camera tracking CameraTarget. Set the lens to 50 mm, aim WarmKey and CoolFill at the sphere, and use a 900 W warm key and a 250 W cool fill. Save the scene and export only Subject to GLB.
+
+Run from this directory with Blender 5.x. The fixed build is the reference solution.
 
 ```sh
-blender --background --factory-startup --python build.py -- --out out
-blender --background --factory-startup --python check.py -- --blend out/baseline.blend --expect fixed
-# expected exit 1
-blender --background --factory-startup --python build.py -- --fixed --out fixed
-blender --background --factory-startup --python check.py -- --blend fixed/fixed.blend --expect fixed
-# expected exit 0
+camera_task() { script="$1.py"; shift; blender -b --factory-startup --disable-autoexec --python-exit-code 2 --python "$script" -- "$@"; }
+camera_task build --out out
+camera_task check --blend out/baseline.blend  # exit 1, 24 mm and both lights off
+camera_task build --fixed --out fixed
+camera_task check --blend fixed/fixed.blend   # exit 0
 ```
 
-The baseline deliberately uses a 24 mm lens and zero-energy lights. The fixed scene uses a 50 mm lens, 900 W warm key, 250 W cool fill, and a separate GLB import check. This measures scene wiring and delivery evidence. It does not judge artistic taste or final render quality.
+The checker accepts 48–52 mm and at least 800 W / 150 W. It checks framing, tracking, area-light direction (cosine ≥ 0.99) and warm/cool channel ratios (R/B and B/R above 1.5). Use `--expect baseline` to verify the original 24 mm and zero power instead.
 
-A useful Agent instruction is
-
-```text
-Use the baseline camera-lighting task. Keep the subject and camera target, change the lens to 50 mm, add a warm directional key and a cool fill with measurable energy, reopen the blend in a clean process, import the GLB, and report every measured value plus any unknown visual judgment.
-```
+Camera and lights are checked in the blend. After clearing the scene, the checker requires a single Subject mesh and compares unique world-space vertex positions rounded to four decimals with the same-stem GLB or `--glb FILE`. Review topology, shadows and visual quality separately.

@@ -1,4 +1,4 @@
-"""Build the desk-lamp evaluation task in Blender 5.x."""
+"""Build the miniature lamp using metres in both Blender and glTF."""
 
 import argparse
 import math
@@ -6,87 +6,85 @@ import sys
 from pathlib import Path
 
 import bpy
+from mathutils import Vector
 
-argv = sys.argv[sys.argv.index("--") + 1 :] if "--" in sys.argv else []
 parser = argparse.ArgumentParser()
 parser.add_argument("--out", type=Path, default=Path(__file__).parent / "out")
 parser.add_argument("--fixed", action="store_true")
-args = parser.parse_args(argv)
+args = parser.parse_args(
+    sys.argv[sys.argv.index("--") + 1 :] if "--" in sys.argv else []
+)
 if not bpy.app.background:
     raise RuntimeError("Run with blender --background --factory-startup")
 args.out.mkdir(parents=True, exist_ok=True)
 bpy.ops.wm.read_factory_settings(use_empty=True)
 scene = bpy.context.scene
 scene.unit_settings.system = "METRIC"
-scene.unit_settings.scale_length = 0.01
-scene.render.engine = "BLENDER_WORKBENCH"
+scene.render.engine = "CYCLES"
+scene.world = bpy.data.worlds.new("Studio")
+scene.world.color = (0.22, 0.22, 0.22)
 
 
-def material(name, color, roughness, fixed=False):
+def material(name, color, roughness):
     mat = bpy.data.materials.new(name)
-    mat.use_nodes = True
-    bsdf = mat.node_tree.nodes.get("Principled BSDF")
+    if not mat.node_tree:
+        mat.use_nodes = True
+    bsdf = mat.node_tree.nodes["Principled BSDF"]
     bsdf.inputs["Base Color"].default_value = (*color, 1)
     bsdf.inputs["Metallic"].default_value = 0.2
     bsdf.inputs["Roughness"].default_value = roughness
-    if fixed:
-        noise = mat.node_tree.nodes.new("ShaderNodeTexNoise")
-        noise.inputs["Scale"].default_value = 5.0
-        ramp = mat.node_tree.nodes.new("ShaderNodeValToRGB")
-        bump = mat.node_tree.nodes.new("ShaderNodeBump")
-        bump.inputs["Strength"].default_value = 0.12
-        mat.node_tree.links.new(noise.outputs["Fac"], ramp.inputs["Fac"])
-        mat.node_tree.links.new(ramp.outputs["Color"], bsdf.inputs["Roughness"])
-        mat.node_tree.links.new(noise.outputs["Fac"], bump.inputs["Height"])
-        mat.node_tree.links.new(bump.outputs["Normal"], bsdf.inputs["Normal"])
     return mat
 
 
-def cube(name, location, scale, mat):
-    bpy.ops.mesh.primitive_cube_add(size=2, location=location)
+def cube(name, location, dimensions, mat):
+    bpy.ops.mesh.primitive_cube_add(size=1, location=location)
     obj = bpy.context.object
     obj.name = name
-    obj.scale = scale
+    obj.dimensions = dimensions
     bpy.ops.object.transform_apply(location=False, rotation=False, scale=True)
     obj.data.materials.append(mat)
     return obj
 
 
-metal = material("Lamp metal", (0.12, 0.16, 0.2), 0.28, args.fixed)
-shade_mat = material("Shade enamel", (0.05, 0.25, 0.65), 0.32, args.fixed)
-base = cube("Base", (0, 0, 0.8), (3.0, 2.2, 0.8), metal)
-arm = cube("Arm", (0, 0, 5.0), (0.45, 0.45, 3.5), metal)
-shade = cube("Shade", (0, 0, 8.2), (2.2, 1.6, 0.35), shade_mat)
-shade.rotation_euler[1] = math.radians(25 if args.fixed else 0)
-bpy.ops.object.transform_apply(location=False, rotation=False, scale=False)
+metal = material("Lamp metal", (0.12, 0.16, 0.2), 0.28)
+enamel = material("Shade enamel", (0.05, 0.25, 0.65), 0.32)
+cube("Base", (0, 0, 0.008), (0.060, 0.044, 0.016), metal)
+cube("Arm", (-0.013, 0, 0.050), (0.009, 0.009, 0.070), metal)
+shade = cube("Shade", (0, 0, 0.082), (0.044, 0.032, 0.007), enamel)
+if args.fixed:
+    shade.rotation_euler.y = math.radians(25)
+    graph = enamel.node_tree
+    noise = graph.nodes.new("ShaderNodeTexNoise")
+    graph.links.new(
+        noise.outputs["Fac"], graph.nodes["Principled BSDF"].inputs["Roughness"]
+    )
 
 bpy.ops.mesh.primitive_uv_sphere_add(
-    segments=24, ring_count=12, radius=0.65, location=(0, 0, 7.65)
+    segments=24, ring_count=12, radius=0.0065, location=(0, 0, 0.074)
 )
 bulb = bpy.context.object
 bulb.name = "Bulb"
-bulb.data.materials.append(material("Bulb glass", (0.8, 0.8, 0.6), 0.18, args.fixed))
+bulb.data.materials.append(material("Bulb glass", (0.8, 0.8, 0.6), 0.18))
 
-bpy.ops.object.light_add(type="AREA", location=(4.0, -4.0, 10.0))
+bpy.ops.object.light_add(type="AREA", location=(2, -2, 4))
 key = bpy.context.object
 key.name = "KeyLight"
 key.data.energy = 700 if args.fixed else 0
 key.data.shape = "DISK"
-key.data.size = 4.0
-key.rotation_euler = (math.radians(25), 0, math.radians(35))
+key.data.size = 2
+key.rotation_euler = (shade.location - key.location).to_track_quat("-Z", "Y").to_euler()
 
-bpy.ops.object.camera_add(location=(16, -20, 12))
+bpy.ops.object.camera_add(location=(0.135, -0.27, 0.055))
 camera = bpy.context.object
 camera.name = "Camera"
+camera.data.clip_start = 0.001
+camera.rotation_euler = (
+    (Vector((0, 0, 0.045)) - camera.location).to_track_quat("-Z", "Y").to_euler()
+)
 scene.camera = camera
 
-bpy.ops.wm.save_as_mainfile(
-    filepath=str(args.out / ("fixed.blend" if args.fixed else "baseline.blend"))
-)
-bpy.ops.object.select_all(action="SELECT")
+stem = args.out.resolve() / ("fixed" if args.fixed else "baseline")
+bpy.ops.wm.save_as_mainfile(filepath=str(stem.with_suffix(".blend")))
 bpy.ops.export_scene.gltf(
-    filepath=str(args.out / ("fixed.glb" if args.fixed else "baseline.glb")),
-    export_format="GLB",
-    export_apply=True,
+    filepath=str(stem.with_suffix(".glb")), export_format="GLB", export_apply=True
 )
-print("wrote", args.out, "fixed=", args.fixed)

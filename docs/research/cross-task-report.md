@@ -1,25 +1,28 @@
-# Cross-task Blender run report
+# Blender runs by task
 
-Unknown checks remain explicit and are excluded from measured pass rates.
+Synthetic examples for testing the report format. No model was run.
 
-## Task `corgi-beach-ball-v2`
+Rates exclude unknown checks. Compare only matching criteria.
 
-| Model | Runs | Evidence | Pass rate | Unknown | Cost median | Time median |
-| --- | ---: | --- | ---: | ---: | ---: | ---: |
-| Claude Opus 5.5 | 1 | C | n/a | 31 | $6.12 | 1746.0s |
-| Claude Opus 5.6 | 1 | C | n/a | 31 | $4.21 | 1862.0s |
-| GPT-6 Astra | 1 | C | n/a | 31 | $4.09 | 1460.0s |
-| GPT-6.2 Astra | 1 | C | n/a | 31 | $2.82 | 1410.0s |
-| GPT-6.3 Astra | 1 | C | n/a | 31 | $4.56 | 1430.0s |
+## camera-lighting-v2
 
-## Cross-model totals
+| Model | Runs | Evidence | Passed / measured | Rate | Unknown | Median USD | Median s | Sources |
+| --- | ---: | --- | ---: | ---: | ---: | ---: | ---: | --- |
+| fixture-alpha | 1 | unknown | 1 / 1 | 100.0% | 30 | — | — | — |
+| fixture-beta | 1 | unknown | 0 / 1 | 0.0% | 30 | — | — | — |
 
-| Model | Tasks | Runs | Pass rate | Unknown |
+## desk-lamp-v2
+
+**Different checks were measured.** Compare only shared checks. See `measurements` in the JSON for partial runs.
+
+| Model | Runs | Evidence | Passed / measured | Rate | Unknown | Median USD | Median s | Sources |
+| --- | ---: | --- | ---: | ---: | ---: | ---: | ---: | --- |
+| fixture-alpha | 1 | unknown | 0 / 1 | 0.0% | 30 | — | — | — |
+| fixture-beta | 1 | unknown | 2 / 2 | 100.0% | 29 | — | — | — |
+
+## Coverage
+
+| Model | Tasks | Runs | Measured | Unknown |
 | --- | ---: | ---: | ---: | ---: |
-| Claude Opus 5.5 | 1 | 1 | n/a | 31 |
-| Claude Opus 5.6 | 1 | 1 | n/a | 31 |
-| GPT-6 Astra | 1 | 1 | n/a | 31 |
-| GPT-6.2 Astra | 1 | 1 | n/a | 31 |
-| GPT-6.3 Astra | 1 | 1 | n/a | 31 |
-
-Unknown checks are excluded from measured_pass_rate. Public metadata is not a local Blender verification.
+| fixture-alpha | 2 | 2 | 2 | 60 |
+| fixture-beta | 2 | 2 | 3 | 59 |

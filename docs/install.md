@@ -1,10 +1,6 @@
-# 安装与发现
+# 安装与验收
 
-仓库提供两个独立的 Markdown Skill。它们不安装模型、不启动服务、不联网，也不修改 Agent 的全局规则。
-
-## 安装器
-
-`install.py` 使用当前用户的家目录。它会先遍历全部目标，遇到不同内容就停止，不会留下半套安装。`--upgrade` 会把已有的同名 Skill 放进同一父目录下的临时备份目录，再替换为仓库版本。
+在解压或克隆后的目录运行。安装器只复制两个 Markdown 文件夹，使用 Python 3 标准库，不联网、不启动服务。运行 Blender 样例需要另装 Blender。
 
 ```sh
 python3 install.py all --dry-run
@@ -12,37 +8,23 @@ python3 install.py all
 python3 install.py all --check
 ```
 
-常用目标如下
+| 目标 | 用户目录 | 项目目录 |
+| --- | --- | --- |
+| [Codex](https://developers.openai.com/codex/skills/) · `codex` | `~/.agents/skills/` | `.agents/skills/` |
+| [Claude Code](https://code.claude.com/docs/en/skills) · `claude` | `~/.claude/skills/` | `.claude/skills/` |
+| [Antigravity](https://antigravity.google/docs/skills/) · `antigravity` | `~/.gemini/config/skills/` | `.agents/skills/` |
 
-| 参数 | 默认用户目录 |
-| --- | --- |
-| `codex` | `~/.agents/skills/` |
-| `claude` | `~/.claude/skills/` |
-| `antigravity` | `~/.gemini/config/skills/` |
+要给已有项目装一个 Skill，用 `python3 install.py all --project /path/to/project --skill build-3d`，把路径换成实际项目根目录。Codex 和 Antigravity 在项目内共用同一份。手动安装时复制完整目录，保留 `references/`。
 
-项目级安装会把 Codex 和 Claude 放到项目的 `.agents/skills/` 与 `.claude/skills/`。Antigravity 的项目级目录使用 `.agents/skills/`。仓库本身已经带有可直接提交的 `skills/` 目录，复制到项目时也可以手动保持这两个目录名。
+## 验证实际入口
 
-## 发现位置
+`--check` 逐文件比对已安装内容。另开客户端会话，在目标项目内查看技能列表，分别试两条指令。
 
-不同版本和界面可能略有差异。安装完成后，在每一个实际入口分别检查
+- **brief-3d**　“把海边灯塔写成建模任务书，只返回提示词。” 应写明假设和验收方法，不启动建模。
+- **build-3d**　“只读复核这个工程，指出一个有依据的问题。” 应报告位置和复测方法，保持文件不变。
 
-```text
-build-3d
-brief-3d
-```
+## 升级与回退
 
-Codex 从工作目录逐级寻找 `.agents/skills/`，用户级目录是 `~/.agents/skills/`。Claude Code 使用项目或用户的 `.claude/skills/`。Antigravity CLI 与 IDE 使用项目 `.agents/skills/`，用户级优先位置是 `~/.gemini/config/skills/`。不要因为一个客户端显示了 Skill 就推断另外两个也读到了它。
+`DIFFERENT` 表示内容冲突。预检遇到冲突时不写任何目标。确认要替换后运行 `python3 install.py all --upgrade --dry-run`，核对路径再去掉 `--dry-run`。每个旧目录会单独备份，位置打印在终端。
 
-## 安装后的最小验收
-
-1. 在每个客户端读取 Skill 列表，确认两个名称
-2. 让 `brief-3d` 只输出提示词，不调用 Blender
-3. 让 `build-3d` 先只读一个已有样例，要求它报告观察和未知项
-4. 让它读取 `examples/radio/README.md`，确认能说出四张对照图的自变量
-5. 如果使用项目级安装，换到项目目录再重复一次
-
-发现名称只能证明目录被读到。能否正确遵守步骤，仍需一次无破坏的自然语言测试。当前仓库没有为了测试自动调用模型，也没有保存外部会话。
-
-## 冲突和回滚
-
-看到 `DIFFERENT` 时先比较目标目录内容。不要直接覆盖一个不属于本仓库的 Skill。需要更新时运行 `--upgrade`，安装器会打印备份路径。若新版本不合适，把备份目录中的 Skill 移回原目标，再运行 `--check`。
+写入按 Skill 分别完成。若中途出错，保留目标、项目和 Skill 参数，将 `--upgrade` 换成 `--check` 查看哪些已完成。需要回退时先移开新版，再将对应备份放回原位置。此时与新版比对出现 `DIFFERENT` 属于预期。

@@ -16,7 +16,7 @@ if not bpy.app.background:
 ns.out.mkdir(parents=True, exist_ok=True)
 bpy.ops.wm.read_factory_settings(use_empty=True)
 scene = bpy.context.scene
-scene.render.engine = "BLENDER_WORKBENCH"
+scene.render.engine = "CYCLES"
 scene.unit_settings.system = "METRIC"
 scene.unit_settings.scale_length = 0.01
 bpy.ops.mesh.primitive_uv_sphere_add(segments=32, ring_count=16, radius=3)

@@ -5,15 +5,15 @@
       "id": "floating-intersecting",
       "title": "悬空和穿插",
       "artifact": "radio_front.json",
-      "failure": "speaker appears 12 mm above the shell and the knob enters the shell by 4 mm",
+      "failure": "speaker appears 12 mm above the shell and the knob overlaps the shell by 21 × 15 × 22 mm",
       "signals": ["contact_gap", "intersection"]
     },
     {
       "id": "constant-pbr",
       "title": "常数材质",
       "artifact": "enamel_material.json",
-      "failure": "roughness, metallic and normal are constants even though the brief asks for chipped enamel",
-      "signals": ["constant_roughness", "missing_normal_map"]
+      "failure": "roughness and metallic are constant and the normal map is missing even though the brief asks for chipped enamel",
+      "signals": ["constant_roughness", "constant_metallic", "missing_normal_map"]
     },
     {
       "id": "hero-camera-only",

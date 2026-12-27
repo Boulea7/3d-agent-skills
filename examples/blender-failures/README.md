@@ -1,14 +1,16 @@
-# Real Blender failure fixtures
+# Blender failure fixtures
 
-These eight fixtures run in Blender 5.x without a UI. Each has a deliberately bad file, a checker with a non-zero failure result, and a fixed build or repair path that should pass the same checker.
+Run `python3 tools/verify_blender.py` from the repository root with Blender 5.x on PATH. Each negative must exit 1 **and** report its expected defect. Repairs must exit 0 and print `PASS`. Unhandled Python errors exit 2.
 
-- `floating-prop` catches a floating and intersecting prop
-- `camera-only` catches a scene that passes the hero view while the rear or bottom fails
-- `constant-pbr` catches constant roughness and missing normal links
-- `scale-export` catches unapplied object scale and dimension drift
-- `normal-direction` catches an inward polygon normal and repairs it in object space
-- `camera-occlusion` catches a target beyond the active camera clip range
-- `texture-paths` catches a missing or unpacked base-color texture
-- `unit-mismatch` catches an unset scene measurement contract
+| Case | What the checker looks for |
+| --- | --- |
+| [`floating-prop`](floating-prop/) | Gap, overlap or missing support under the handle |
+| [`camera-only`](camera-only/) | Missing rear view or a blocked ray from that camera to the cable |
+| [`constant-pbr`](constant-pbr/) | Missing roughness and normal links on the enamel panel |
+| [`scale-export`](scale-export/) | Unapplied scale and dimension drift |
+| [`normal-direction`](normal-direction/) | An inward face on a cube, repaired without rebuilding it |
+| [`camera-occlusion`](camera-occlusion/) | Two negatives, one clipped target and one blocked sightline |
+| [`texture-paths`](texture-paths/) | Missing, unpacked or unreadable base-color image |
+| [`unit-mismatch`](unit-mismatch/) | A 2 m cube where the brief calls for 20 mm |
 
-Run each sample from its directory. A failed bad fixture is expected, while a fixed fixture must exit 0. The commands and expected output are in each sample README. These are minimal regression fixtures, not manufacturing certification.
+Open a case for its commands and limits. These checks cover the stated geometry and materials only. A clear center ray cannot prove that every detail is visible.

@@ -1,6 +1,6 @@
 # Write the instruction the next agent will actually receive
 
-For compact Chinese and English copy-paste cards, see [`docs/prompt-cards.md`](../../../docs/prompt-cards.md).
+**Template** — Make [asset] for [use]. Keep [invariants]. Assume [scale]. Check [view or measurement]. If [failure], change [one variable] and repeat. Deliver [files] and [evidence].
 
 **Idea** — A harbor radio after rain.
 

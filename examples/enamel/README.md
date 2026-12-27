@@ -5,9 +5,9 @@
 在本目录执行，使用 Blender 5.3 自带的 Python 和 glTF 插件，实测版本 5.3.1。每行独立启动一个后台进程，顺序运行。
 
 ```sh
-nice -n 18 blender -b --factory-startup -t 1 --python-exit-code 1 -P build.py
-nice -n 18 blender -b --factory-startup -t 1 --python-exit-code 1 -P check.py
-nice -n 18 blender -b --factory-startup -t 1 --python-exit-code 1 -P check.py -- --preview
+nice -n 18 blender -b --factory-startup --disable-autoexec -t 1 --python-exit-code 1 -P build.py
+nice -n 18 blender -b --factory-startup --disable-autoexec -t 1 --python-exit-code 1 -P check.py
+nice -n 18 blender -b --factory-startup --disable-autoexec -t 1 --python-exit-code 1 -P check.py -- --preview
 ```
 
 第一行在 `out/` 生成三张 480 × 240 PNG 和自含的 `plate.glb`。第二行仅需 GLB，检查结构和内嵌图像，再清空场景回读。第三行重复验收并用 Cycles 单线程 CPU、8 采样和降噪输出 `preview.png`。重复运行会覆盖同名产物。预览中的灯光、相机与地面只在回读后添加。
@@ -28,3 +28,7 @@ nice -n 18 blender -b --factory-startup -t 1 --python-exit-code 1 -P check.py --
 法线采用 +Y 向上。缺口上沿朝下倾，下沿朝上倾，绿色通道分别小于和大于 128。导出器可能提示多个输入共用采样器。这里粗糙度与金属度来自同一张图，使用相同的采样设置。
 
 通过时显示 `PASS (120.0, 60.0, 4.0) mm Enamel` 和三张图的色彩空间。该脚本针对本样板检查内嵌资源、路径、顶点属性、材质连接和指定像素，未覆盖其他引擎的显示效果。改动尺寸、图案或磨损后需相应调整探针。
+
+## 可选的跨工具检查
+
+在本目录执行 `npm ci --ignore-scripts` 和 `npm test`。首次安装需要 npm 包或本地缓存。Khronos glTF Validator 会检查门牌和[把手](../export-audit/)两份 GLB，Three.js 另行读取把手并测量世界包围盒。Three.js 以 Y 为竖轴，读数为 29.6 × 85.6 × 29.6 mm。此测试不渲染门牌。

@@ -1,28 +1,13 @@
-# Export audit
+# GLB handoff check
 
-This tiny asset tests the handoff failures that a beauty render hides.
+The grip is 80 mm long. Two 2.8 mm caps meet it at Z = ±40 mm. The full handle measures **29.6 × 29.6 × 85.6 mm** after import.
 
-- object names survive GLB export
-- transforms are applied and scale stays `(1, 1, 1)`
-- each mesh keeps one material
-- the three parts have no loose vertices or degenerate faces
-- the overall dimensions stay within a known range
-
-Run it with Blender 5.x from this directory.
+Run from this directory with Blender 5.x. Check the bundled [GLB](out/asset.glb), then build a fresh copy and run the same check.
 
 ```sh
-blender --background --factory-startup --python build.py -- --out out
-blender --background --factory-startup --python check.py -- --blend out/asset.glb
+blender -b --factory-startup --disable-autoexec --python-exit-code 2 -P check.py
+blender -b --factory-startup --disable-autoexec --python-exit-code 2 -P build.py -- --out replay
+blender -b --factory-startup --disable-autoexec --python-exit-code 2 -P check.py -- --glb replay/asset.glb
 ```
 
-Expected result
-
-```text
-PASS {'objects': 3, 'dimensions_cm': (11.06, 2.96, 8.0), 'mesh_sanity': True}
-```
-
-The asset is an audit fixture, not a production product model. A useful Agent instruction is
-
-```text
-After export, reopen the GLB in a clean Blender process. Check object names, dimensions, transforms, material slots, loose vertices and degenerate faces. Report the command and measured values before you claim delivery.
-```
+Ask the agent to measure **world-space** bounds after import. A unit label in Blender alone cannot establish the delivered size. The check also covers object and material names, unit scale, unused vertices and degenerate faces. Contact here means matching axial extents for these coaxial parts.

@@ -1,158 +1,172 @@
 {
   "schema_version": 1,
-  "records": 5,
+  "records": 4,
+  "record_type": "local_replay_fixture",
   "tasks": [
     {
-      "task_id": "corgi-beach-ball-v2",
-      "records": 5,
+      "task_id": "camera-lighting-v2",
+      "records": 2,
       "models": [
         {
-          "model_id": "Claude Opus 5.5",
+          "model_id": "fixture-alpha",
           "records": 1,
           "evidence_levels": [
-            "C"
+            "unknown"
           ],
-          "measured_checks": 0,
-          "passed_checks": 0,
+          "measured_checks": 1,
+          "passed_checks": 1,
           "failed_checks": 0,
-          "unknown_checks": 31,
-          "measured_pass_rate": null,
-          "cost_usd_median": 6.12,
-          "duration_seconds_median": 1746.0,
+          "unknown_checks": 30,
+          "measured_pass_rate": 1.0,
+          "cost_usd_median": null,
+          "duration_seconds_median": null,
           "runs": [
             {
-              "source": "docs/research/real-blenderbench-runs.json:4",
-              "task_id": "corgi-beach-ball-v2",
-              "model_id": "Claude Opus 5.5",
-              "evidence_level": "C",
-              "source_url": "https://blenderbench.realityreprojector.com/tasks/corgi-beach-ball",
-              "run_url": "https://blenderbench.realityreprojector.com/runs/corgi-beach-ball__claude-opus-5.5-think-xhigh__r1__20261218-222647",
-              "cost_usd": 6.12,
-              "duration_seconds": 1746.0,
-              "passed": 0,
+              "source": "examples/evaluation/multitask-results.jsonl:1",
+              "record_type": "local_replay_fixture",
+              "task_id": "camera-lighting-v2",
+              "model_id": "fixture-alpha",
+              "evidence_level": "unknown",
+              "source_url": null,
+              "run_url": null,
+              "model_url": null,
+              "repeat": 1,
+              "tool_calls": null,
+              "turns": null,
+              "visible_image_call_labels": null,
+              "cost_usd": null,
+              "duration_seconds": null,
+              "passed": 1,
               "failed": 0,
-              "unknown": 31,
-              "total": 31
+              "unknown": 30,
+              "total": 31,
+              "measurements": {
+                "pbr_lighting.key_light_directional": true
+              }
             }
           ]
         },
         {
-          "model_id": "Claude Opus 5.6",
+          "model_id": "fixture-beta",
           "records": 1,
           "evidence_levels": [
-            "C"
+            "unknown"
           ],
-          "measured_checks": 0,
+          "measured_checks": 1,
           "passed_checks": 0,
-          "failed_checks": 0,
-          "unknown_checks": 31,
-          "measured_pass_rate": null,
-          "cost_usd_median": 4.21,
-          "duration_seconds_median": 1862.0,
+          "failed_checks": 1,
+          "unknown_checks": 30,
+          "measured_pass_rate": 0.0,
+          "cost_usd_median": null,
+          "duration_seconds_median": null,
           "runs": [
             {
-              "source": "docs/research/real-blenderbench-runs.json:5",
-              "task_id": "corgi-beach-ball-v2",
-              "model_id": "Claude Opus 5.6",
-              "evidence_level": "C",
-              "source_url": "https://blenderbench.realityreprojector.com/tasks/corgi-beach-ball",
-              "run_url": "https://blenderbench.realityreprojector.com/runs/corgi-beach-ball__claude-opus-5.6-think-xhigh__r1__20261222-005430",
-              "cost_usd": 4.21,
-              "duration_seconds": 1862.0,
+              "source": "examples/evaluation/multitask-results.jsonl:2",
+              "record_type": "local_replay_fixture",
+              "task_id": "camera-lighting-v2",
+              "model_id": "fixture-beta",
+              "evidence_level": "unknown",
+              "source_url": null,
+              "run_url": null,
+              "model_url": null,
+              "repeat": 1,
+              "tool_calls": null,
+              "turns": null,
+              "visible_image_call_labels": null,
+              "cost_usd": null,
+              "duration_seconds": null,
               "passed": 0,
-              "failed": 0,
-              "unknown": 31,
-              "total": 31
+              "failed": 1,
+              "unknown": 30,
+              "total": 31,
+              "measurements": {
+                "pbr_lighting.key_light_directional": false
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "task_id": "desk-lamp-v2",
+      "records": 2,
+      "models": [
+        {
+          "model_id": "fixture-alpha",
+          "records": 1,
+          "evidence_levels": [
+            "unknown"
+          ],
+          "measured_checks": 1,
+          "passed_checks": 0,
+          "failed_checks": 1,
+          "unknown_checks": 30,
+          "measured_pass_rate": 0.0,
+          "cost_usd_median": null,
+          "duration_seconds_median": null,
+          "runs": [
+            {
+              "source": "examples/evaluation/multitask-results.jsonl:3",
+              "record_type": "local_replay_fixture",
+              "task_id": "desk-lamp-v2",
+              "model_id": "fixture-alpha",
+              "evidence_level": "unknown",
+              "source_url": null,
+              "run_url": null,
+              "model_url": null,
+              "repeat": 1,
+              "tool_calls": null,
+              "turns": null,
+              "visible_image_call_labels": null,
+              "cost_usd": null,
+              "duration_seconds": null,
+              "passed": 0,
+              "failed": 1,
+              "unknown": 30,
+              "total": 31,
+              "measurements": {
+                "local_edit.requested_change": false
+              }
             }
           ]
         },
         {
-          "model_id": "GPT-6 Astra",
+          "model_id": "fixture-beta",
           "records": 1,
           "evidence_levels": [
-            "C"
+            "unknown"
           ],
-          "measured_checks": 0,
-          "passed_checks": 0,
+          "measured_checks": 2,
+          "passed_checks": 2,
           "failed_checks": 0,
-          "unknown_checks": 31,
-          "measured_pass_rate": null,
-          "cost_usd_median": 4.09,
-          "duration_seconds_median": 1460.0,
+          "unknown_checks": 29,
+          "measured_pass_rate": 1.0,
+          "cost_usd_median": null,
+          "duration_seconds_median": null,
           "runs": [
             {
-              "source": "docs/research/real-blenderbench-runs.json:1",
-              "task_id": "corgi-beach-ball-v2",
-              "model_id": "GPT-6 Astra",
-              "evidence_level": "C",
-              "source_url": "https://blenderbench.realityreprojector.com/tasks/corgi-beach-ball",
-              "run_url": "https://blenderbench.realityreprojector.com/runs/corgi-beach-ball__gpt-6-astra-think-xhigh__r1__20261215-165032",
-              "cost_usd": 4.09,
-              "duration_seconds": 1460.0,
-              "passed": 0,
+              "source": "examples/evaluation/multitask-results.jsonl:4",
+              "record_type": "local_replay_fixture",
+              "task_id": "desk-lamp-v2",
+              "model_id": "fixture-beta",
+              "evidence_level": "unknown",
+              "source_url": null,
+              "run_url": null,
+              "model_url": null,
+              "repeat": 1,
+              "tool_calls": null,
+              "turns": null,
+              "visible_image_call_labels": null,
+              "cost_usd": null,
+              "duration_seconds": null,
+              "passed": 2,
               "failed": 0,
-              "unknown": 31,
-              "total": 31
-            }
-          ]
-        },
-        {
-          "model_id": "GPT-6.2 Astra",
-          "records": 1,
-          "evidence_levels": [
-            "C"
-          ],
-          "measured_checks": 0,
-          "passed_checks": 0,
-          "failed_checks": 0,
-          "unknown_checks": 31,
-          "measured_pass_rate": null,
-          "cost_usd_median": 2.82,
-          "duration_seconds_median": 1410.0,
-          "runs": [
-            {
-              "source": "docs/research/real-blenderbench-runs.json:2",
-              "task_id": "corgi-beach-ball-v2",
-              "model_id": "GPT-6.2 Astra",
-              "evidence_level": "C",
-              "source_url": "https://blenderbench.realityreprojector.com/tasks/corgi-beach-ball",
-              "run_url": "https://blenderbench.realityreprojector.com/runs/corgi-beach-ball__gpt-6.2-astra-think-xhigh__r1__20261130-114652",
-              "cost_usd": 2.82,
-              "duration_seconds": 1410.0,
-              "passed": 0,
-              "failed": 0,
-              "unknown": 31,
-              "total": 31
-            }
-          ]
-        },
-        {
-          "model_id": "GPT-6.3 Astra",
-          "records": 1,
-          "evidence_levels": [
-            "C"
-          ],
-          "measured_checks": 0,
-          "passed_checks": 0,
-          "failed_checks": 0,
-          "unknown_checks": 31,
-          "measured_pass_rate": null,
-          "cost_usd_median": 4.56,
-          "duration_seconds_median": 1430.0,
-          "runs": [
-            {
-              "source": "docs/research/real-blenderbench-runs.json:3",
-              "task_id": "corgi-beach-ball-v2",
-              "model_id": "GPT-6.3 Astra",
-              "evidence_level": "C",
-              "source_url": "https://blenderbench.realityreprojector.com/tasks/corgi-beach-ball",
-              "run_url": "https://blenderbench.realityreprojector.com/runs/corgi-beach-ball__gpt-6.3-astra-think-xhigh__r1__20261212-210558",
-              "cost_usd": 4.56,
-              "duration_seconds": 1430.0,
-              "passed": 0,
-              "failed": 0,
-              "unknown": 31,
-              "total": 31
+              "unknown": 29,
+              "total": 31,
+              "measurements": {
+                "local_edit.requested_change": true,
+                "local_edit.reopen_ok": true
+              }
             }
           ]
         }
@@ -161,170 +175,41 @@
   ],
   "cross_model": [
     {
-      "model_id": "Claude Opus 5.5",
-      "records": 1,
+      "model_id": "fixture-alpha",
+      "records": 2,
       "evidence_levels": [
-        "C"
+        "unknown"
       ],
-      "measured_checks": 0,
-      "passed_checks": 0,
-      "failed_checks": 0,
-      "unknown_checks": 31,
-      "measured_pass_rate": null,
-      "cost_usd_median": 6.12,
-      "duration_seconds_median": 1746.0,
-      "runs": [
-        {
-          "source": "docs/research/real-blenderbench-runs.json:4",
-          "task_id": "corgi-beach-ball-v2",
-          "model_id": "Claude Opus 5.5",
-          "evidence_level": "C",
-          "source_url": "https://blenderbench.realityreprojector.com/tasks/corgi-beach-ball",
-          "run_url": "https://blenderbench.realityreprojector.com/runs/corgi-beach-ball__claude-opus-5.5-think-xhigh__r1__20261218-222647",
-          "cost_usd": 6.12,
-          "duration_seconds": 1746.0,
-          "passed": 0,
-          "failed": 0,
-          "unknown": 31,
-          "total": 31
-        }
-      ],
+      "measured_checks": 2,
+      "passed_checks": 1,
+      "failed_checks": 1,
+      "unknown_checks": 60,
+      "measured_pass_rate": 0.5,
+      "cost_usd_median": null,
+      "duration_seconds_median": null,
       "tasks": [
-        "corgi-beach-ball-v2"
+        "camera-lighting-v2",
+        "desk-lamp-v2"
       ]
     },
     {
-      "model_id": "Claude Opus 5.6",
-      "records": 1,
+      "model_id": "fixture-beta",
+      "records": 2,
       "evidence_levels": [
-        "C"
+        "unknown"
       ],
-      "measured_checks": 0,
-      "passed_checks": 0,
-      "failed_checks": 0,
-      "unknown_checks": 31,
-      "measured_pass_rate": null,
-      "cost_usd_median": 4.21,
-      "duration_seconds_median": 1862.0,
-      "runs": [
-        {
-          "source": "docs/research/real-blenderbench-runs.json:5",
-          "task_id": "corgi-beach-ball-v2",
-          "model_id": "Claude Opus 5.6",
-          "evidence_level": "C",
-          "source_url": "https://blenderbench.realityreprojector.com/tasks/corgi-beach-ball",
-          "run_url": "https://blenderbench.realityreprojector.com/runs/corgi-beach-ball__claude-opus-5.6-think-xhigh__r1__20261222-005430",
-          "cost_usd": 4.21,
-          "duration_seconds": 1862.0,
-          "passed": 0,
-          "failed": 0,
-          "unknown": 31,
-          "total": 31
-        }
-      ],
+      "measured_checks": 3,
+      "passed_checks": 2,
+      "failed_checks": 1,
+      "unknown_checks": 59,
+      "measured_pass_rate": 0.6666666666666666,
+      "cost_usd_median": null,
+      "duration_seconds_median": null,
       "tasks": [
-        "corgi-beach-ball-v2"
-      ]
-    },
-    {
-      "model_id": "GPT-6 Astra",
-      "records": 1,
-      "evidence_levels": [
-        "C"
-      ],
-      "measured_checks": 0,
-      "passed_checks": 0,
-      "failed_checks": 0,
-      "unknown_checks": 31,
-      "measured_pass_rate": null,
-      "cost_usd_median": 4.09,
-      "duration_seconds_median": 1460.0,
-      "runs": [
-        {
-          "source": "docs/research/real-blenderbench-runs.json:1",
-          "task_id": "corgi-beach-ball-v2",
-          "model_id": "GPT-6 Astra",
-          "evidence_level": "C",
-          "source_url": "https://blenderbench.realityreprojector.com/tasks/corgi-beach-ball",
-          "run_url": "https://blenderbench.realityreprojector.com/runs/corgi-beach-ball__gpt-6-astra-think-xhigh__r1__20261215-165032",
-          "cost_usd": 4.09,
-          "duration_seconds": 1460.0,
-          "passed": 0,
-          "failed": 0,
-          "unknown": 31,
-          "total": 31
-        }
-      ],
-      "tasks": [
-        "corgi-beach-ball-v2"
-      ]
-    },
-    {
-      "model_id": "GPT-6.2 Astra",
-      "records": 1,
-      "evidence_levels": [
-        "C"
-      ],
-      "measured_checks": 0,
-      "passed_checks": 0,
-      "failed_checks": 0,
-      "unknown_checks": 31,
-      "measured_pass_rate": null,
-      "cost_usd_median": 2.82,
-      "duration_seconds_median": 1410.0,
-      "runs": [
-        {
-          "source": "docs/research/real-blenderbench-runs.json:2",
-          "task_id": "corgi-beach-ball-v2",
-          "model_id": "GPT-6.2 Astra",
-          "evidence_level": "C",
-          "source_url": "https://blenderbench.realityreprojector.com/tasks/corgi-beach-ball",
-          "run_url": "https://blenderbench.realityreprojector.com/runs/corgi-beach-ball__gpt-6.2-astra-think-xhigh__r1__20261130-114652",
-          "cost_usd": 2.82,
-          "duration_seconds": 1410.0,
-          "passed": 0,
-          "failed": 0,
-          "unknown": 31,
-          "total": 31
-        }
-      ],
-      "tasks": [
-        "corgi-beach-ball-v2"
-      ]
-    },
-    {
-      "model_id": "GPT-6.3 Astra",
-      "records": 1,
-      "evidence_levels": [
-        "C"
-      ],
-      "measured_checks": 0,
-      "passed_checks": 0,
-      "failed_checks": 0,
-      "unknown_checks": 31,
-      "measured_pass_rate": null,
-      "cost_usd_median": 4.56,
-      "duration_seconds_median": 1430.0,
-      "runs": [
-        {
-          "source": "docs/research/real-blenderbench-runs.json:3",
-          "task_id": "corgi-beach-ball-v2",
-          "model_id": "GPT-6.3 Astra",
-          "evidence_level": "C",
-          "source_url": "https://blenderbench.realityreprojector.com/tasks/corgi-beach-ball",
-          "run_url": "https://blenderbench.realityreprojector.com/runs/corgi-beach-ball__gpt-6.3-astra-think-xhigh__r1__20261212-210558",
-          "cost_usd": 4.56,
-          "duration_seconds": 1430.0,
-          "passed": 0,
-          "failed": 0,
-          "unknown": 31,
-          "total": 31
-        }
-      ],
-      "tasks": [
-        "corgi-beach-ball-v2"
+        "camera-lighting-v2",
+        "desk-lamp-v2"
       ]
     }
   ],
-  "disclaimer": "Unknown checks are excluded from measured_pass_rate. Public metadata is not a local Blender verification."
+  "disclaimer": "Synthetic examples for testing the report format. No model was run."
 }

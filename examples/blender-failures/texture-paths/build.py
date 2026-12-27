@@ -11,6 +11,8 @@ parser = argparse.ArgumentParser()
 parser.add_argument("--out", type=Path, default=Path("out"))
 parser.add_argument("--fixed", action="store_true")
 args = parser.parse_args(argv)
+if not bpy.app.background:
+    raise RuntimeError("Run Blender in background mode.")
 args.out.mkdir(parents=True, exist_ok=True)
 bpy.ops.wm.read_factory_settings(use_empty=True)
 bpy.ops.mesh.primitive_cube_add()
@@ -21,7 +23,8 @@ mat.use_nodes = True
 bsdf = mat.node_tree.nodes.get("Principled BSDF")
 if args.fixed:
     image = bpy.data.images.new("PackedBaseColor", width=2, height=2)
-    image.generated_color = (0.1, 0.35, 0.8, 1.0)
+    # Write pixels so pack() embeds image bytes rather than a generator setting.
+    image.pixels[:] = [0.1, 0.35, 0.8, 1.0] * 4
     image.pack()
     tex = mat.node_tree.nodes.new("ShaderNodeTexImage")
     tex.name = "BaseColorTexture"

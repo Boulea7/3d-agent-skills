@@ -1,38 +1,49 @@
-"""Run with Blender --background --python check.py -- --blend out/asset.glb."""
+"""Check the GLB in a fresh Blender scene, including both contact planes."""
 
 import argparse
 import sys
 from pathlib import Path
 
-import bmesh
 import bpy
-from mathutils import Vector
 
-args = sys.argv[sys.argv.index("--") + 1 :] if "--" in sys.argv else []
-p = argparse.ArgumentParser()
-p.add_argument(
-    "--blend", type=Path, default=Path(__file__).parent / "out" / "asset.glb"
+parser = argparse.ArgumentParser()
+parser.add_argument(
+    "--glb", "--blend", type=Path, default=Path(__file__).parent / "out/asset.glb"
 )
-ns = p.parse_args(args)
+args = parser.parse_args(
+    sys.argv[sys.argv.index("--") + 1 :] if "--" in sys.argv else []
+)
 if not bpy.app.background:
     raise RuntimeError("Run Blender in background mode.")
 bpy.ops.wm.read_factory_settings(use_empty=True)
-bpy.ops.import_scene.gltf(filepath=str(ns.blend))
-meshes = [o for o in bpy.context.scene.objects if o.type == "MESH"]
-assert {o.name for o in meshes} == {"Handle__A", "Cap__L", "Cap__R"}, [
-    o.name for o in meshes
-]
-assert all(tuple(round(v, 5) for v in o.scale) == (1, 1, 1) for o in meshes)
-assert all(len(o.data.materials) == 1 for o in meshes)
-for obj in meshes:
-    bm = bmesh.new()
-    bm.from_mesh(obj.data)
-    assert not any(len(v.link_edges) == 0 for v in bm.verts), obj.name
-    assert not any(face.calc_area() <= 1e-8 for face in bm.faces), obj.name
-    bm.free()
-points = [o.matrix_world @ Vector(c) for o in meshes for c in o.bound_box]
-mins = [min(v[i] for v in points) for i in range(3)]
-maxs = [max(v[i] for v in points) for i in range(3)]
-size = tuple(round(maxs[i] - mins[i], 3) for i in range(3))
-assert 10.9 < size[0] < 11.2 and 2.8 < size[1] < 3.2 and 7.8 < size[2] < 8.2, size
-print("PASS", {"objects": len(meshes), "dimensions_cm": size, "mesh_sanity": True})
+bpy.ops.import_scene.gltf(filepath=str(args.glb.resolve()))
+meshes = {o.name: o for o in bpy.context.scene.objects if o.type == "MESH"}
+# Expected radial extent, bottom and top in millimetres, plus the bound material.
+parts = {
+    "Handle__A": (12, -40, 40, "Rubber"),
+    "Cap__L": (14.8, -42.8, -40, "Aluminum"),
+    "Cap__R": (14.8, 40, 42.8, "Aluminum"),
+}
+assert meshes.keys() == parts.keys(), list(meshes)
+points = []
+for name, (radius, lo, hi, material) in parts.items():
+    obj = meshes[name]
+    assert tuple(round(v, 5) for v in obj.scale) == (1, 1, 1), name
+    assert [m.name for m in obj.data.materials] == [material], name
+    mesh = obj.data
+    assert mesh.polygons and all(p.area > 1e-12 for p in mesh.polygons), name
+    assert len({i for p in mesh.polygons for i in p.vertices}) == len(mesh.vertices), (
+        name
+    )
+    coords = [obj.matrix_world @ v.co * 1000 for v in mesh.vertices]
+    points.extend(coords)
+    bounds = [(round(min(a), 2), round(max(a), 2)) for a in zip(*coords)]
+    assert bounds == [(-radius, radius), (-radius, radius), (lo, hi)], (name, bounds)
+print(
+    "PASS",
+    {
+        "objects": len(meshes),
+        "dimensions_mm": tuple(round(max(a) - min(a), 2) for a in zip(*points)),
+        "mesh_sanity": True,
+    },
+)

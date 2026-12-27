@@ -14,19 +14,16 @@ p.add_argument(
 ns = p.parse_args(args)
 if not bpy.app.background:
     raise RuntimeError("Run with blender --background --factory-startup")
-bpy.ops.wm.open_mainfile(filepath=str(ns.blend))
-mat = bpy.data.materials.get("Enamel")
-if mat is None or not mat.use_nodes:
+bpy.ops.wm.open_mainfile(filepath=str(ns.blend), use_scripts=False)
+panel = bpy.context.scene.objects.get("EnamelPanel")
+mat = panel.active_material if panel and panel.type == "MESH" else None
+output = mat.node_tree.get_output_node("CYCLES") if mat and mat.node_tree else None
+links = output.inputs["Surface"].links if output else []
+bs = links[0].from_node if links else None
+if not bs or bs.type != "BSDF_PRINCIPLED" or bs.mute:
     raise SystemExit("FAIL missing Enamel nodes")
-bs = mat.node_tree.nodes.get("Principled BSDF")
-rough = any(
-    link.to_node == bs and link.to_socket.name == "Roughness"
-    for link in mat.node_tree.links
-)
-normal = any(
-    link.to_node == bs and link.to_socket.name == "Normal"
-    for link in mat.node_tree.links
-)
+rough = bs.inputs["Roughness"].is_linked
+normal = bs.inputs["Normal"].is_linked
 issues = []
 if not rough:
     issues.append("roughness_is_constant")

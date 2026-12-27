@@ -31,9 +31,9 @@ class CrossTaskReportTests(unittest.TestCase):
         )
         self.assertEqual(
             [task["task_id"] for task in value["tasks"]],
-            ["camera-lighting-v1", "desk-lamp-v1"],
+            ["camera-lighting-v2", "desk-lamp-v2"],
         )
-        self.assertEqual([task["records"] for task in value["tasks"]], [1, 2])
+        self.assertEqual([task["records"] for task in value["tasks"]], [2, 2])
 
     def test_local_fixture_remains_measured(self):
         value = cross_task_report.report(

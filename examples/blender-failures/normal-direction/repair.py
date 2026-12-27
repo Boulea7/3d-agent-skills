@@ -19,7 +19,7 @@ parser.add_argument(
 args = parser.parse_args(argv)
 if not bpy.app.background:
     raise RuntimeError("Run Blender in background mode.")
-bpy.ops.wm.open_mainfile(filepath=str(args.blend))
+bpy.ops.wm.open_mainfile(filepath=str(args.blend), use_scripts=False)
 for obj in [item for item in bpy.context.scene.objects if item.type == "MESH"]:
     mesh = obj.data
     centroid = sum((Vector(vertex.co) for vertex in mesh.vertices), Vector()) / len(

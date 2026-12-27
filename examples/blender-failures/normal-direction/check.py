@@ -15,11 +15,13 @@ parser.add_argument(
 args = parser.parse_args(argv)
 if not bpy.app.background:
     raise RuntimeError("Run Blender in background mode.")
-bpy.ops.wm.open_mainfile(filepath=str(args.blend))
+bpy.ops.wm.open_mainfile(filepath=str(args.blend), use_scripts=False)
 objects = [obj for obj in bpy.context.scene.objects if obj.type == "MESH"]
 if len(objects) != 1:
     raise SystemExit(f"expected one mesh, found {len(objects)}")
 mesh = objects[0].data
+if len(mesh.vertices) != 8 or len(mesh.polygons) != 6:
+    raise SystemExit("FAIL incomplete_cube")
 centroid = sum((Vector(vertex.co) for vertex in mesh.vertices), Vector()) / len(
     mesh.vertices
 )

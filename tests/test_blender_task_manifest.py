@@ -1,16 +1,12 @@
 import unittest
-from pathlib import Path
 
-ROOT = Path(__file__).resolve().parents[1]
+from tools.verify_blender import EXAMPLES, TASKS
 
 
 class BlenderTaskManifestTests(unittest.TestCase):
-    def test_task_packages_have_replay_files(self):
-        for task in ("desk-lamp", "camera-lighting"):
-            root = ROOT / "examples" / "blender-tasks" / task
+    def test_documented_tasks_match_runner(self):
+        root = EXAMPLES / "blender-tasks"
+        self.assertEqual(set(TASKS), {f.parent.name for f in root.glob("*/build.py")})
+        for name in TASKS:
             for filename in ("README.md", "build.py", "check.py"):
-                self.assertTrue((root / filename).is_file(), f"{task}/{filename}")
-
-
-if __name__ == "__main__":
-    unittest.main()
+                self.assertTrue((root / name / filename).is_file(), (name, filename))

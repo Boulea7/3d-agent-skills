@@ -14,7 +14,7 @@
 在本目录运行。用 Blender 自带模块即可，测试版本为 5.3.1。命令创建独立后台场景，改写 `render/` 中的同名输出。
 
 ```sh
-blender -b --factory-startup -t 1 --python-exit-code 1 -P cards.py -- render
+blender -b --factory-startup --disable-autoexec -t 1 --python-exit-code 1 -P cards.py -- render
 ```
 
 [脚本](cards.py)以数据方式重开文件，取中间一行红通道，识别两个亮度高于 0.2 的区段，量宽度和中心读数。实测三张 PNG 都为 118 和 162，与 [sRGB 编码预期](../../docs/workshop/camera.md)一致。发布前另用 Pillow 解码原图逐一核对，结果相同。脚本允许 ±2 像素和 ±1 码值的离散误差，超限时报错。查看[本次结果](results.json)。

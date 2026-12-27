@@ -26,22 +26,23 @@ def cube(name, dimensions, location):
     return obj
 
 
-def camera(name, location, rotation):
+def camera(name, location):
     data = bpy.data.cameras.new(name)
     obj = bpy.data.objects.new(name, data)
     bpy.context.collection.objects.link(obj)
     obj.location = location
-    obj.rotation_euler = rotation
+    obj.rotation_euler = (
+        (shell.location - obj.location).to_track_quat("-Z", "Y").to_euler()
+    )
     return obj
 
 
-cube("Shell", (3.0, 1.5, 2.0), (0, 0, 1.0))
-cable = cube("Cable", (0.25, 2.0, 0.25), (0, -1.0, 0.5))
+shell = cube("Shell", (3.0, 1.5, 2.0), (0, 0, 1.0))
+cable = cube("Cable", (0.25, 2.0, 0.25), (0, 1.75, 0.5))
 cable.hide_render = not ns.fixed
-hero = camera("Hero", (5, -6, 4), (0.9, 0, 0.7))
+hero = camera("Hero", (5, -6, 4))
 if ns.fixed:
-    rear = camera("RearCheck", (-5, 4, 3), (0.9, 0, -2.3))
-    rear.data.lens = 50
+    camera("RearCheck", (-5, 6, 3))
 bpy.context.scene.camera = hero
 bpy.context.scene["failure_mode"] = (
     "hero_only" if not ns.fixed else "multi_view_reviewed"

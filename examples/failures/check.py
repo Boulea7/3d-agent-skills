@@ -11,32 +11,30 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
-DATA_ROOT = ROOT
 
 
-def load(name):
-    return json.loads((DATA_ROOT / name).read_text())
-
-
-def floating_intersecting():
-    data = load("radio_front.json")
+def floating_intersecting(data):
     by_name = {obj["name"]: obj for obj in data["objects"]}
     shell = by_name["shell"]
     speaker = by_name["speaker"]
     knob = by_name["knob"]
     issues = []
     gap = speaker["min"][2] - shell["max"][2]
-    if gap > 0.5:
+    if abs(gap) > 0.5:
         issues.append(f"contact_gap={gap:g}{data['units']}")
+    if any(
+        speaker["max"][i] <= shell["min"][i] or speaker["min"][i] >= shell["max"][i]
+        for i in (0, 1)
+    ):
+        issues.append("no_contact_footprint")
     overlaps = [
         min(knob["max"][axis], shell["max"][axis])
         - max(knob["min"][axis], shell["min"][axis])
         for axis in range(3)
     ]
     if all(overlap > 0 for overlap in overlaps):
-        axes = "xyz"
         issues.append(
-            f"intersection=knob/shell ({axes} overlap "
+            "intersection=knob/shell (xyz overlap "
             + " x ".join(f"{overlap:g}" for overlap in overlaps)
             + data["units"]
             + ")"
@@ -44,25 +42,27 @@ def floating_intersecting():
     return issues
 
 
-def constant_pbr():
-    data = load("enamel_material.json")
+def constant_pbr(data):
     nodes = data["nodes"]
     issues = []
-    if nodes["roughness"]["type"] != "image":
-        issues.append("constant_roughness")
-    if nodes["metallic"]["type"] != "image":
-        issues.append("constant_metallic")
-    if nodes["normal"]["type"] != "image":
-        issues.append("missing_normal_map")
+    for channel, message in (
+        ("base_color", "missing_base_color_map"),
+        ("roughness", "constant_roughness"),
+        ("metallic", "constant_metallic"),
+        ("normal", "missing_normal_map"),
+    ):
+        node = nodes[channel]
+        if node["type"] != "image" or not node.get("path"):
+            issues.append(message)
     return issues
 
 
-def hero_camera_only():
-    data = load("camera_views.json")
+def hero_camera_only(data):
     issues = []
     rear = data["views"]["rear"]["visible_parts"]
-    if "cable" not in rear:
-        issues.append("unseen_side:rear.cable")
+    for part in data["required"]["rear"]:
+        if part not in rear:
+            issues.append(f"unseen_side:rear.{part}")
     clearance = data["views"]["bottom"]["ground_clearance"]
     if clearance < data["required"]["bottom_min_clearance"]:
         issues.append(f"clearance={clearance:g}{data['units']}")
@@ -78,20 +78,25 @@ CHECKS = {
 
 def main(argv):
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("cases", nargs="*", choices=sorted(CHECKS))
+    # Python 3.11 applies argparse choices to the empty list for nargs="*".
+    parser.add_argument("cases", nargs="*", metavar="CASE", help=", ".join(CHECKS))
     parser.add_argument(
         "--dir", type=Path, default=ROOT, help="directory containing the JSON artifacts"
     )
     args = parser.parse_args(argv)
-    global DATA_ROOT
-    DATA_ROOT = args.dir.resolve()
     selected = args.cases or list(CHECKS)
     unknown = sorted(set(selected) - set(CHECKS))
     if unknown:
-        raise SystemExit(f"unknown case: {', '.join(unknown)}")
+        parser.error(f"unknown case: {', '.join(unknown)}")
+    cases = json.loads((ROOT / "cases.json").read_text(encoding="utf-8"))["cases"]
+    files = {case["id"]: case["artifact"] for case in cases}
     failed = 0
     for case in selected:
-        issues = CHECKS[case]()
+        try:
+            raw = (args.dir / files[case]).read_text(encoding="utf-8")
+            issues = CHECKS[case](json.loads(raw))
+        except (OSError, ValueError, TypeError, KeyError, IndexError) as error:
+            parser.error(f"{case}: {error}")
         status = "FAIL (expected fixture)" if issues else "PASS"
         print(f"{case}: {status}")
         for issue in issues:

@@ -7,80 +7,92 @@
       "model_id": "GPT-6.3 Astra",
       "benchmark": "AA-3D v2",
       "task_count": null,
-      "metric": "Max preference score",
+      "metric": "Preference Elo",
       "value": 1360,
-      "interval_95": [1317, 1403],
+      "interval_95": [
+        1317,
+        1403
+      ],
       "source_url": "https://artificialanalysis.ai/evaluations/aa-3d",
       "methodology_url": "https://artificialanalysis.ai/methodology/aa-3d",
       "evidence_level": "B",
-      "limitation": "Three.js interaction preference benchmark, not editable Blender artifact verification."
+      "limitation": "Interactive Three.js preference under AA-3D v2 conditions.",
+      "settings": "Max"
     },
     {
       "model_id": "Claude Opus 5.6",
       "benchmark": "AA-3D v2",
       "task_count": null,
-      "metric": "Max preference score",
+      "metric": "Preference Elo",
       "value": 1246,
-      "interval_95": [1216, 1275],
+      "interval_95": [
+        1216,
+        1275
+      ],
       "source_url": "https://artificialanalysis.ai/evaluations/aa-3d",
       "methodology_url": "https://artificialanalysis.ai/methodology/aa-3d",
       "evidence_level": "B",
-      "limitation": "Three.js interaction preference benchmark, not editable Blender artifact verification."
+      "limitation": "Interactive Three.js preference under AA-3D v2 conditions.",
+      "settings": "Max, Default Fallback"
     },
     {
       "model_id": "Claude Opus 5.5",
       "benchmark": "AA-3D v2",
       "task_count": null,
-      "metric": "Max preference score",
+      "metric": "Preference Elo",
       "value": 1115,
-      "interval_95": [1078, 1152],
+      "interval_95": [
+        1078,
+        1152
+      ],
       "source_url": "https://artificialanalysis.ai/evaluations/aa-3d",
       "methodology_url": "https://artificialanalysis.ai/methodology/aa-3d",
       "evidence_level": "B",
-      "limitation": "Three.js interaction preference benchmark, not editable Blender artifact verification."
+      "limitation": "Interactive Three.js preference under AA-3D v2 conditions.",
+      "settings": "Max, Default Fallback"
     },
     {
-      "model_id": "first-generation Astra",
+      "model_id": "GPT-6 Astra",
       "benchmark": "BlenderArena",
       "task_count": 200,
-      "metric": "Per-task average",
+      "metric": "Micro",
       "value": 70.7,
       "source_url": "https://arxiv.org/html/2612.19785#S5",
       "evidence_level": "B",
-      "limitation": "Published Codex CLI engineering-task table. This is not GPT-6 Astra and is not a local replay."
+      "limitation": "Scored denominator includes zeros. Two of 202 tasks were unscored for this model."
     },
     {
-      "model_id": "first-generation Astra",
+      "model_id": "GPT-6 Astra",
       "benchmark": "BlenderArena",
       "task_count": 200,
-      "metric": "Category average",
+      "metric": "Track-macro",
       "value": 71.2,
       "source_url": "https://arxiv.org/html/2612.19785#S5",
       "evidence_level": "B",
-      "limitation": "Published Codex CLI engineering-task table. This is not GPT-6 Astra and is not a local replay."
+      "limitation": "Scored denominator includes zeros. Two of 202 tasks were unscored for this model."
     },
     {
       "model_id": "Claude Opus 5.5",
       "benchmark": "BlenderArena",
       "task_count": 200,
-      "metric": "Per-task average",
+      "metric": "Micro",
       "value": 58.0,
       "source_url": "https://arxiv.org/html/2612.19785#S5",
       "evidence_level": "B",
-      "limitation": "Published engineering-task table with a different evaluation setup from BlenderBench."
+      "limitation": "Scored denominator includes zeros. Two of 202 tasks were unscored for this model."
     },
     {
       "model_id": "Claude Opus 5.5",
       "benchmark": "BlenderArena",
       "task_count": 200,
-      "metric": "Category average",
+      "metric": "Track-macro",
       "value": 59.0,
       "source_url": "https://arxiv.org/html/2612.19785#S5",
       "evidence_level": "B",
-      "limitation": "Published engineering-task table with a different evaluation setup from BlenderBench."
+      "limitation": "Scored denominator includes zeros. Two of 202 tasks were unscored for this model."
     },
     {
-      "model_id": "first-generation Astra",
+      "model_id": "GPT-6-Astra",
       "benchmark": "BlenderWorld",
       "task_count": 223,
       "criteria_count": 2651,
@@ -88,10 +100,10 @@
       "value": 79.9,
       "source_url": "https://arxiv.org/html/2610.23986v1#S4",
       "evidence_level": "B",
-      "limitation": "The full-criteria rate was 42.2 percent. This cannot substitute for a per-card Blender hard check."
+      "limitation": "One run per task. Agent harness differs across models."
     },
     {
-      "model_id": "first-generation Astra",
+      "model_id": "GPT-6-Astra",
       "benchmark": "BlenderWorld",
       "task_count": 223,
       "criteria_count": 2651,
@@ -99,7 +111,8 @@
       "value": 42.2,
       "source_url": "https://arxiv.org/html/2610.23986v1#S4",
       "evidence_level": "B",
-      "limitation": "Published benchmark result. It is not a local replay of this repository's task cards."
+      "limitation": "One run per task. Agent harness differs across models."
     }
-  ]
+  ],
+  "observed_date": "2026-12-27"
 }

@@ -1,92 +1,48 @@
 # 3D Agent Skills
 
-[中文](README.md) · [English](README.en.md) · [日本語](README.ja.md) · [Install](docs/install.md) · [Evaluation](docs/evaluation.md)
+[中文](README.md) · English · [日本語](README.ja.md)　|　[Install](docs/install.md) · [Docs](docs/README.md) · [Releases](https://github.com/Boulea7/3d-agent-skills/releases) · [MIT](LICENSE)
 
-A compact workflow for Codex, Claude Code, Antigravity, and similar Agents to deliver editable 3D work instead of a single attractive render.
+Two Markdown skills for Codex, Claude Code and Antigravity. Turn an idea into a brief, build an editable 3D scene and verify what survived export. Install either skill on its own.
 
-## What is included
+| Uniform environment | Warm and cool directional lighting |
+| :---: | :---: |
+| ![Harbor radio under a white environment](examples/radio/10.png) | ![The same radio with highlights on the handle and wet stone](examples/radio/11.png) |
 
-- `skills/brief-3d` turns an idea into an executable modeling brief
-- `skills/build-3d` reviews or edits geometry, materials, lighting, cameras, style, and export
-- `docs/` contains evidence, failure diagnosis, workshops, and repeatable evaluation
-- `examples/` contains Blender scripts, checkers, textures, GLB files, and offline comparison pages
+Look at the rim of the handle and the reflections on the stone. Only the lighting changes. Geometry, materials, camera and exposure stay fixed. [Rebuild in Blender](examples/radio/) · [Rear view](examples/radio/rear.png)
 
-The main Skill files stay short. Details are loaded from `references/` only when needed.
+Open `examples/radio/index.html` locally to compare the renders with a slider.
 
 ## Install
 
 ```sh
-python3 install.py all
-python3 install.py all --check
+git clone https://github.com/Boulea7/3d-agent-skills.git
+cd 3d-agent-skills
+python3 install.py codex --dry-run
+python3 install.py codex
+python3 install.py codex --check
 ```
 
-The installer writes only to user-level Skill directories. It stops when a different file already exists and preserves the original. Review the difference before using `--upgrade`.
+Replace `codex` with `claude`, `antigravity` or `all`. Use `--project /path/to/project` for a project or `--skill build-3d` for one skill.
 
-```sh
-python3 install.py codex --skill build-3d
-python3 install.py claude --skill brief-3d
-python3 install.py antigravity
-```
+The installer uses the Python 3 standard library and stops on conflicts. Blender examples require Blender 5.x. [Upgrade guide](docs/install.md)
 
-## Two minimal prompts
+## Try it
 
-Turn an idea into a brief
+**[brief-3d](skills/brief-3d/SKILL.md) · Write a prompt**
 
-```text
-Use brief-3d to turn “a rain-soaked harbor radio” into a Blender Agent brief. State the purpose, observer, scale, fixed items, unknowns, staged checks, and measurements for a run without visual tools.
-```
+> Turn “a harbor radio after rain” into a Blender brief. Keep the orange handle. Label assumed dimensions. Pair each step with a check and a repair. Return only the prompt.
 
-Review an existing scene
+**[build-3d](skills/build-3d/SKILL.md) · Build, edit or review**
 
-```text
-Use build-3d to review this radio. Start read-only and lock the purpose, scale, deliverables, and invariants. Inspect front, side, bottom, and an off-composition view. Report evidence for floating, intersections, clearance, reflections, and clipping. Fix one highest-impact issue, reopen the file, and verify it.
-```
+> Build the radio from the brief. Measure handle clearance from the side and check rear seams. Reopen the editable scene and report the evidence, measurements and anything left untested.
 
-When Blender, the target engine, references, or runtime access are missing, list the unknowns and provide dimensions, rays, clearances, object hierarchy, and a reproduction command.
+## Explore
 
-## Six working rules
+| Goal | Start here |
+| --- | --- |
+| Diagnose a bad render | [Prompt cards](docs/prompt-cards.md) · [Diagnosis](skills/build-3d/references/diagnosis.md) · [8 Blender failure cases](examples/blender-failures/) |
+| Test materials and delivery | [Enamel plate](examples/enamel/) · [Camera calibration](examples/calibration/) · [GLB handoff](examples/export-audit/) |
+| Compare models | [Cross-task reports](docs/cross-task-evaluation.md) · [Desk lamp](examples/blender-tasks/desk-lamp/) · [Camera and lighting](examples/blender-tasks/camera-lighting/) |
+| Check sources | [Video notes](docs/video.md) · [Benchmarks](docs/research/models.md) · [Five public runs](docs/research/real-runs-report.md) |
 
-1. Lock purpose, observer, scale, orientation, deliverables, and invariants first
-2. Check silhouette, negative space, contact, clearance, and a second view first
-3. Give details a manufacturing or use reason, and vary normal, roughness, and metalness where the surface changes
-4. Make a baseline, change one variable at a time, and separate lighting, reflections, post effects, and weather
-5. Verify delivery dimensions, an off-composition view, file reopening, and target-tool import
-6. Separate observations, hypotheses, design decisions, and unmeasured items
-
-## Start here
-
-- [Video analysis](docs/video.md)
-- [Failure diagnosis](docs/diagnosis.md)
-- [Repeatable evaluation](docs/evaluation.md)
-- [Failure evidence matrix](docs/research/evidence-matrix.md)
-- [Geometry, materials, lighting, and camera workshops](docs/workshop/geometry.md)
-- [Model, paper, and community evidence](docs/research/benchpapers.md)
-- [Bilingual prompt cards](docs/prompt-cards.md)
-- [Multi-model comparison](docs/multimodel-evaluation.md)
-- [Real public runs and evidence boundary](docs/research/real-runs.md)
-- [Cross-task, cross-model report](docs/cross-task-evaluation.md)
-- [Install paths](docs/install.md)
-
-## Reproducible examples
-
-- [`examples/radio`](examples/radio) original rain-soaked harbor radio with geometry and camera signatures
-- [`examples/enamel`](examples/enamel) chipped blue enamel plate with color, ORM, tangent-normal, and GLB checks
-- [`examples/calibration`](examples/calibration) three renders checking focal length, camera offset, and sRGB encoding
-- [`examples/failures`](examples/failures) three deterministic failures without Blender
-- [`examples/export-audit`](examples/export-audit) clean-process GLB readback checks
-- [`examples/evaluation`](examples/evaluation) one failure record for the six evaluation cards
-- [`examples/blender-failures`](examples/blender-failures) eight real Blender failure and repair paths
-- [`examples/blender-tasks/desk-lamp`](examples/blender-tasks/desk-lamp) repeatable edit, PBR, lighting, and GLB readback task
-- [`examples/blender-tasks/camera-lighting`](examples/blender-tasks/camera-lighting) multi-camera, warm/cool light, and GLB readback task
-
-These are verification exercises, not manufacturing or safety certification. The enamel GLB passes Khronos glTF Validator with zero errors, and public PNG metadata has been scrubbed.
-
-## Evidence boundary
-
-Official material, papers, public run logs, community posts, and author claims are recorded separately. Public evaluations use different models, clients, tasks, budgets, and criteria, so they are not a single leaderboard. Recheck the source page before citing a version or link.
-
-## License and contribution
-
-Original code, Skills, docs, and examples use MIT. The repository excludes the Bilibili source video, a full line-by-line transcript, personal logs, credentials, and external assets. Submit reproducible tasks, input limits, versions, verification commands, failure cases, and evidence links in [CONTRIBUTING.md](CONTRIBUTING.md).
-
-Current public version `v0.5.0`.
+The five public runs cover one task. Editable files were not verified. The multi-task example uses synthetic data. Most research notes are in Chinese. [Local tests and contributions](CONTRIBUTING.md)

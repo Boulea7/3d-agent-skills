@@ -14,9 +14,9 @@ p.add_argument(
 ns = p.parse_args(args)
 if not bpy.app.background:
     raise RuntimeError("Run with blender --background --factory-startup")
-bpy.ops.wm.open_mainfile(filepath=str(ns.blend))
-obj = bpy.data.objects.get("ExportPart")
-if obj is None:
+bpy.ops.wm.open_mainfile(filepath=str(ns.blend), use_scripts=False)
+obj = bpy.context.scene.objects.get("ExportPart")
+if not obj or obj.type != "MESH" or not obj.data.polygons:
     raise SystemExit("FAIL missing ExportPart")
 issues = []
 scale = tuple(round(v, 5) for v in obj.scale)

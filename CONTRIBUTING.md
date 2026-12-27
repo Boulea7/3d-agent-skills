@@ -1,27 +1,28 @@
-# 贡献指南
+# 贡献与本地验收
 
-欢迎补充可复现的失败、任务、研究和 Skill 改进。
+欢迎提交能重现的失败、修复前后对照或更短的 Skill 指令。说明使用场景、预期、实际结果和未测部分。附上最小输入、模型 ID、客户端、工具版本、预算、提示词和命令。请只提交有权公开的资料，排除凭据、个人会话和未授权素材。
 
-## 一个合格的实验
+## 本地检查
 
-- 写清模型 ID、客户端、工具版本、Blender 或引擎版本和日期
-- 保留最小输入、初始工程哈希、提示词、预算和运行命令
-- 用至少一个第二视角、近景、尺寸、射线、导入或目标设备测试
-- 把作者自述、公开日志、论文结果和自己的复跑分开
-- 给出失败样本和没有测过的部分
-- 只提交自己有权发布的代码、图片、模型和参考
-
-不要提交凭据、私人会话、本地绝对路径、用户视频的完整转写或没有来源的“模型能力排行榜”。
-
-## Skill 改动
-
-保持 `SKILL.md` 短小、可移植和面向行动。详细资料放在 `references/`，不要写死某台机器的路径。每项步骤都应有可观察的检查或明确的未验证状态。
-
-提交前运行
+在仓库根目录运行。前三条只需 Python 3.11–3.13 标准库。测试使用临时安装目录，会重新生成并比对报告。
 
 ```sh
 python3 -m unittest discover -s tests -v
+python3 -m compileall -q install.py tests examples tools release
 python3 install.py all --dry-run
+git diff --check
 ```
 
-如果改了 Blender 样例，还要按各目录 README 重跑，并附上版本、命令和结果。
+- **Skill**　入口保持短小，细节放在本 Skill 的 `references/`。分别试一次只写提示词与只读复核。
+- **Blender**　将 Blender 5.x 放在 PATH，执行 `python3 tools/verify_blender.py`。全部回放都在临时目录。加 `--renders` 可重渲染收音机、搪瓷门牌和灰卡，耗时较长。
+- **GLB**　按[跨工具检查](examples/enamel/)运行 Khronos Validator 和 Three.js。
+- **评测**　遵循[记录规范](docs/evaluation.md)，区分可复现结果、公开日志和格式示例。修改采集表或生成器后，按下方命令同步报告。[离线打包](release/)只读取已提交的文件。
+
+```sh
+R=docs/research
+python3 tools/import_blenderbench.py --csv "$R/corgi.csv" --output "$R/real-blenderbench-runs.json"
+python3 tools/report_runs.py --results "$R/real-blenderbench-runs.json" \
+  --json-out "$R/real-runs-report.json" --markdown-out "$R/real-runs-report.md"
+python3 tools/cross_task_report.py --results examples/evaluation/multitask-results.jsonl \
+  --json-out "$R/cross-task-report.json" --markdown-out "$R/cross-task-report.md"
+```

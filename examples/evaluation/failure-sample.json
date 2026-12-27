@@ -1,4 +1,5 @@
 {
+  "record_type": "local_replay_fixture",
   "schema_version": 1,
   "run": {
     "model_id": "example-agent-0",
@@ -6,7 +7,7 @@
     "skill_commit": "local",
     "blender": "5.3.1",
     "seed": 4507,
-    "input_sha256": "replace-with-brief-hash",
+    "input_sha256": null,
     "human_minutes": 0
   },
   "cards": {
@@ -20,7 +21,7 @@
     },
     "pbr_lighting": {
       "checks": {"base_color_linked": true, "roughness_varies": false, "normal_linked": false, "metallic_semantic": false, "key_light_directional": true, "reflection_evidence": false},
-      "notes": "Constant material values and a flat fill light are the failure."
+      "notes": "The key is directional. Uniform material values and missing reflections flatten the enamel."
     },
     "clean_export": {
       "checks": {"units": false, "axis": true, "mesh": true, "material_channels": false, "texture_paths": false, "clean_reopen": false},
@@ -28,11 +29,11 @@
     },
     "manufacturing_gate": {
       "checks": {"section_view": false, "minimum_thickness": false, "closed_volume": false, "hole_spacing": false, "trial_fit": false},
-      "notes": "Card was not requested, so it remains unverified."
+      "notes": "Synthetic failure. The section misses the joint. Inspection shows an open shell and thin walls. Misaligned holes prevent the trial fit."
     },
     "animation_gate": {
       "checks": {"start_pose": false, "mid_pose": false, "end_pose": false, "occlusion_frame": false, "unseen_camera": false},
-      "notes": "Card was not requested, so it remains unverified."
+      "notes": "Synthetic failure. The handle clips the shell at both endpoints and mid-motion. The cable obscures it in the test frame and second view."
     }
   }
 }

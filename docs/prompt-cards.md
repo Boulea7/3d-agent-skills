@@ -50,16 +50,16 @@ Do not add detail, weather, or post effects before silhouette, contact, and clea
 
 ```text
 只读复核这个工程：[文件路径]。
-保持相机、裁切、曝光和输出变换不变，依次看正面、侧面、底部和一个未参与构图的角度。
-按位置、证据、影响、重测方法报告问题。先只修影响最大的一个问题，然后重开文件复验。
+保留原机位、裁切、曝光和输出变换。用临时视图检查正面、侧面、底部和另一个角度。
+按位置、证据、影响、重测方法报告问题。把影响最大的问题排在第一位。只提修改建议，不写入工程。
 ```
 
 English
 
 ```text
-Review this scene read-only first: [file path].
-Keep camera, crop, exposure, and output transform fixed. Inspect front, side, underside, and one off-composition view.
-For each issue, report location, evidence, consequence, and a falsifiable retest. Fix only the highest-impact issue, reopen, and verify.
+Review this scene without editing it: [file path].
+Preserve the original camera and exposure. Use temporary views for the front, side, underside and one unexpected angle.
+For each issue, report location, evidence, consequence, and a falsifiable retest. Rank the highest-impact issue first. Leave the file unchanged.
 ```
 
 ## 4. Recover from a failure
@@ -68,7 +68,7 @@ For each issue, report location, evidence, consequence, and a falsifiable retest
 
 ```text
 失败症状是：[浮空 / 穿插 / 塑料感 / 平光 / 导出错误 / 细节粗糙]。
-先保存当前文件和失败截图，不要覆盖 baseline。
+只修改副本，保留原文件和失败截图。
 只检查与症状直接相关的三个变量：[变量 1]、[变量 2]、[变量 3]。
 提出一个最小修复，记录前后数值和复现命令。若没有证据，不要声称已修复。
 ```
@@ -107,7 +107,7 @@ Keep the version that shows volume without clipping and record camera and light 
 中文
 
 ```text
-只检查材质和目标工具导入。[目标工具]。
+只处理材质和导入 [目标工具] 的问题。
 为每种主要表面说明 base color、roughness、metalness、normal、UV 尺度和色彩空间。
 让磨损同时出现在颜色、粗糙度和法线能解释的位置，禁止全局噪声覆盖。
 导出后重新导入，检查单位、法线、贴图通道、透明度和缺失链接，保存检查日志。
@@ -120,6 +120,20 @@ Check materials and import into [target tool] only.
 For each major surface, state base color, roughness, metalness, normal, UV scale, and color space.
 Place wear in color, roughness, and normal only where the surface explains it. Do not cover the whole asset with noise.
 Reimport the export and check units, normals, texture channels, transparency, and missing links. Save the check log.
+```
+
+## 7. Independent review
+
+```text
+若允许调用子 Agent，让一名独立复核者只读检查。只给任务书、参考和未标注的输出，先不透露我的判断。
+请他指出最影响交付的一个问题，写出对象、机位、证据和复测方法。由主 Agent 复测后再决定是否修改副本。
+不能调用子 Agent 时，自行重开文件检查并说明。没有视觉能力时，报告尺寸和射线首命中，留下待人工看的视角。
+```
+
+```text
+If permitted, ask one independent agent to review the brief, references and unlabeled outputs read-only.
+Ask for the most consequential defect, object, view, evidence and a retest. Reproduce it before editing a copy.
+Without a helper, reopen the file yourself and say so. Without vision, measure dimensions and ray hits and flag views for review.
 ```
 
 ## One-line self-check

@@ -1,6 +1,6 @@
-model,run_date,cost_usd,duration_s,tool_calls,turns,visible_image_call_labels,mode_url,run_url
-GPT-6 Astra,2026-12-15,4.09,1460,27,28,8,https://blenderbench.realityreprojector.com/models/gpt-6-astra,https://blenderbench.realityreprojector.com/runs/corgi-beach-ball__gpt-6-astra-think-xhigh__r1__20261215-165032
-GPT-6.2 Astra,2026-11-30,2.82,1410,35,36,7,https://blenderbench.realityreprojector.com/models/gpt-6.2-astra,https://blenderbench.realityreprojector.com/runs/corgi-beach-ball__gpt-6.2-astra-think-xhigh__r1__20261130-114652
-GPT-6.3 Astra,2026-12-12,4.56,1430,89,90,27,https://blenderbench.realityreprojector.com/models/gpt-6.3-astra,https://blenderbench.realityreprojector.com/runs/corgi-beach-ball__gpt-6.3-astra-think-xhigh__r1__20261212-210558
-Claude Opus 5.5,2026-12-18,6.12,1746,72,55,18,https://blenderbench.realityreprojector.com/models/opus-5.5,https://blenderbench.realityreprojector.com/runs/corgi-beach-ball__claude-opus-5.5-think-xhigh__r1__20261218-222647
-Claude Opus 5.6,2026-12-22,4.21,1862,89,40,36,https://blenderbench.realityreprojector.com/models/opus-5.6,https://blenderbench.realityreprojector.com/runs/corgi-beach-ball__claude-opus-5.6-think-xhigh__r1__20261222-005430
+model,run_date,cost_usd,duration_s,tool_calls,turns,visible_image_call_labels,model_url,run_url,task_id
+GPT-6 Astra,2026-12-15,4.09,1460,27,28,8,https://blenderbench.realityreprojector.com/models/gpt-6-astra,https://blenderbench.realityreprojector.com/runs/corgi-beach-ball__gpt-6-astra-think-xhigh__r1__20261215-165032,corgi-beach-ball-v2
+GPT-6.2 Astra,2026-11-30,2.82,1410,35,36,7,https://blenderbench.realityreprojector.com/models/gpt-6.2-astra,https://blenderbench.realityreprojector.com/runs/corgi-beach-ball__gpt-6.2-astra-think-xhigh__r1__20261130-114652,corgi-beach-ball-v2
+GPT-6.3 Astra,2026-12-12,4.56,1430,89,90,27,https://blenderbench.realityreprojector.com/models/gpt-6.3-astra,https://blenderbench.realityreprojector.com/runs/corgi-beach-ball__gpt-6.3-astra-think-xhigh__r1__20261212-210558,corgi-beach-ball-v2
+Claude Opus 5.5,2026-12-18,6.12,1746,72,55,18,https://blenderbench.realityreprojector.com/models/opus-5.5,https://blenderbench.realityreprojector.com/runs/corgi-beach-ball__claude-opus-5.5-think-xhigh__r1__20261218-222647,corgi-beach-ball-v2
+Claude Opus 5.6,2026-12-22,4.21,1862,89,40,36,https://blenderbench.realityreprojector.com/models/opus-5.6,https://blenderbench.realityreprojector.com/runs/corgi-beach-ball__claude-opus-5.6-think-xhigh__r1__20261222-005430,corgi-beach-ball-v2

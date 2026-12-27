@@ -1,7 +1,6 @@
 """Build a camera and lighting evaluation task in Blender 5.x."""
 
 import argparse
-import math
 import sys
 from pathlib import Path
 
@@ -19,7 +18,7 @@ bpy.ops.wm.read_factory_settings(use_empty=True)
 scene = bpy.context.scene
 scene.unit_settings.system = "METRIC"
 scene.unit_settings.scale_length = 1.0
-scene.render.engine = "BLENDER_WORKBENCH"
+scene.render.engine = "CYCLES"
 
 # A small subject gives the camera and light checks a concrete target.
 bpy.ops.mesh.primitive_uv_sphere_add(
@@ -53,7 +52,7 @@ key.data.energy = 900.0 if args.fixed else 0.0
 key.data.shape = "DISK"
 key.data.size = 4.0
 key.data.color = (1.0, 0.42, 0.18)
-key.rotation_euler = (math.radians(28), 0, math.radians(35))
+
 
 bpy.ops.object.light_add(type="AREA", location=(-4.0, 2.0, 4.0))
 fill = bpy.context.object
@@ -62,15 +61,20 @@ fill.data.energy = 250.0 if args.fixed else 0.0
 fill.data.shape = "RECTANGLE"
 fill.data.size = 3.0
 fill.data.color = (0.18, 0.38, 1.0)
-fill.rotation_euler = (math.radians(65), 0, math.radians(-125))
+for light in (key, fill):
+    light.rotation_euler = (
+        (subject.location - light.location).to_track_quat("-Z", "Y").to_euler()
+    )
 
 bpy.ops.wm.save_as_mainfile(
     filepath=str(args.out / ("fixed.blend" if args.fixed else "baseline.blend"))
 )
-bpy.ops.object.select_all(action="SELECT")
+bpy.ops.object.select_all(action="DESELECT")
+subject.select_set(True)
 bpy.ops.export_scene.gltf(
     filepath=str(args.out / ("fixed.glb" if args.fixed else "baseline.glb")),
     export_format="GLB",
+    use_selection=True,
     export_apply=True,
 )
 print("wrote", args.out, "fixed=", args.fixed)

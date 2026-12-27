@@ -1,8 +1,6 @@
 name: verify
 
-on:
-  push:
-  pull_request:
+on: [push, pull_request]
 
 permissions:
   contents: read
@@ -14,13 +12,15 @@ jobs:
       matrix:
         python-version: ["3.11", "3.12", "3.13"]
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v7
         with:
           python-version: ${{ matrix.python-version }}
-      - name: Run tests
-        run: python -m unittest discover -s tests -v
-      - name: Compile scripts
-        run: python -m compileall -q install.py tests examples tools
-      - name: Check install plan
-        run: python install.py all --dry-run
+      - run: python -m unittest discover -s tests -v
+      - run: python -m compileall -q install.py tests examples tools release
+      - name: Verify isolated install
+        run: |
+          python install.py all --project "$RUNNER_TEMP"
+          python install.py all --project "$RUNNER_TEMP" --check

@@ -1,41 +1,18 @@
-# 真实公开运行记录
+# 五条真实运行，能说明什么
 
-仓库已把公开的 BlenderBench Corgi v2 记录导入为机器可读 JSON。
+[BlenderBench 柯基任务](https://blenderbench.realityreprojector.com/tasks/corgi-beach-ball) · [采集表](corgi.csv) · [标准化记录](real-blenderbench-runs.json) · [可点击的运行报告](real-runs-report.md) · [JSON](real-runs-report.json)
 
-最新生成的 [Markdown 报告](real-runs-report.md) 和 [JSON 报告](real-runs-report.json) 保留相同的五条记录。
+每个模型取一个 Direct API、Full、xhigh、r1 的公开运行页。费用、秒数、工具调用和回合数来自站点。截图列只计算页面可见的截图工具调用，详见[逐条核对方法](models.md)。运行日期和预算有差异。
 
-```sh
-python3 tools/import_blenderbench.py \
-  --csv docs/research/corgi.csv \
-  --output docs/research/real-blenderbench-runs.json
-```
+证据等级为 C。我们没有对这五份工程做本地回读，故每条的 `hard_checks` 为 `null`，31 项均未知。站点运行完成、调用截图工具或花费更多时间，都无法单独证明模型修好了几何或材质。
 
-导入包含五条真实公开运行记录。每条保留模型名、日期、费用、时长、工具调用、回合数、截图条目、模式页和运行页链接。`provenance.evidence_level` 为 `C`，表示公开网页观测和作者或站点记录。`hard_checks` 固定为 `null`，因为这些运行记录没有提供可重开的工程或独立几何检查。
-
-这份数据可以用于比较运行过程和复核来源。它不能产生 Blender 几何、拓扑、材质通道或导出通过率。若要进入硬检查报告，必须另存目标模型的工程、统一 Blender 版本、运行本仓库的检查器，并把机器可读结果作为新的输入提交。
-
-同一仓库还收录了 [AA-3D、BlenderArena 和 BlenderWorld 的公开基准观察](public-benchmark-observations.md)。这些是论文或基准页报告值，不是 BlenderBench 运行，也不并入硬检查分数。
-
-## 与硬检查报告分开
-
-`tools/compare_models.py` 适用于 `eval/cards.json` 的布尔检查结果。`real-blenderbench-runs.json` 适用于真实公开运行元数据。两者不能直接拼成一个分数。推荐保留以下字段
-
-- `source_url` 和 `run_url`
-- 精确模型 ID、客户端、Skill commit 和输入哈希
-- 预算、时长、工具调用和重复编号
-- `hard_checks` 的实际结果，或明确的 `null`
-- 未测项目和证据等级
-
-## 生成审计报告
-
-`tools/report_runs.py` 可以把真实公开运行和本地硬检查放进同一个报告结构，同时保留未知项。真实公开记录没有可重开的工程时，硬检查会显示为 unknown，测量通过率为 `n/a`。
+## 离线复现
 
 ```sh
-python3 tools/report_runs.py \
-  --cards eval/cards.json \
-  --results docs/research/real-blenderbench-runs.json \
-  --json-out /tmp/real-runs.json \
-  --markdown-out /tmp/real-runs.md
+python3 tools/import_blenderbench.py --csv docs/research/corgi.csv --output runs.json
+python3 tools/report_runs.py --results runs.json --json-out report.json --markdown-out report.md
 ```
 
-同一个执行器也接受 `cards.checks` 为布尔值的本地结果。`true` 与 `false` 只代表已经提供的机器可读检查，缺失或 `null` 不会被当成通过。
+每份 CSV 限一个任务版本。`task_id` 使用网址中的任务名加版本，如 `corgi-beach-ball-v2`。`model_url` 指模型页，`run_url` 指具体运行。兼容旧表头 `mode_url`。导入器只校验本地记录，不查询网站状态。
+
+[跨任务示例](../cross-task-evaluation.md)使用合成记录。[三项公开基准](public-benchmark-observations.md)是汇总指标。两者与单次公开运行分开统计。

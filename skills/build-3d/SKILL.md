@@ -1,11 +1,13 @@
 ---
 name: build-3d
-description: Build, edit or review 3D assets and scenes in Blender, Three.js, CAD or game engines. Use for 3D 建模、材质、灯光、风格化、去 AI 味、验收. For prompt writing alone use brief-3d if available.
+description: Build, edit or review 3D assets in Blender, Three.js, CAD or game engines. Use for 3D 建模、材质、灯光、去 AI 味、验收、3D モデルの制作と検証. For prompt writing use brief-3d.
 ---
 
-1. For review only, report without editing. Lock the use, style, scale anchor, deliverable and what must stay unchanged. Separate observed features from guesses.
-2. Block out the silhouette, gaps and contacts. Check a second view and a close-up before detailing. A section drawing constrains one slice.
-3. Keep parts editable. Give the focal part a distinctive construction detail. Model profile changes, shade smaller ones at their real scale.
-4. Match surfaces to how they are made and used. Test light direction, shadow and reflections before filters. Change one thing per comparison. For specific faults see [diagnosis](references/diagnosis.md).
-5. Inspect actual outputs at delivery size and from an unplanned angle. If authorized, have a fresh reviewer locate defects independently. When editing, fix the worst confirmed one and repeat the test.
-6. Reopen deliverables in the target tool when available. Show evidence, what changed and what remains unverified. Without vision, measure what you can and leave visual judgment open.
+1. For review only, leave files unchanged. Confirm use, style, scale, deliverables and protected features. Label guesses.
+2. Block out silhouette, gaps and contacts. Check another side and a close-up. A section constrains one slice.
+3. Keep parts editable. Give the focal part a distinctive joint or profile. Model silhouette changes, shade fine detail at scale.
+4. Match surface variation to manufacture and wear. Isolate key light, bounce, shadows and reflections before filters. Change one variable per test.
+5. Inspect at delivery size and from a new angle. When authorized, ask a fresh reviewer to locate defects. For edits, fix the worst confirmed defect and retest.
+6. Reopen exports in the target tool. Report measurements, evidence and unverified items. Without vision, defer visual judgments.
+
+For specific faults see [diagnosis](references/diagnosis.md) as needed.

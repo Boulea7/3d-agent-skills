@@ -1,16 +1,18 @@
 #!/usr/bin/env python3
-"""Normalize public BlenderBench run metadata without inventing hard checks."""
-
-from __future__ import annotations
+"""Normalize a BlenderBench task CSV offline. No asset scores are inferred."""
 
 import argparse
 import csv
 import json
+import math
+import re
 import statistics
+from datetime import date
 from pathlib import Path
-from typing import Any
 
-REQUIRED = {
+BASE = "https://blenderbench.realityreprojector.com"
+DEFAULT = Path(__file__).resolve().parents[1] / "docs/research/corgi.csv"
+FIELDS = (
     "model",
     "run_date",
     "cost_usd",
@@ -18,120 +20,129 @@ REQUIRED = {
     "tool_calls",
     "turns",
     "visible_image_call_labels",
-    "mode_url",
+    "model_url",
     "run_url",
-}
+)
 
 
-def number(value: str, field: str) -> float:
-    try:
-        result = float(value)
-    except ValueError as exc:
-        raise ValueError(f"{field} must be numeric: {value!r}") from exc
-    if result < 0:
-        raise ValueError(f"{field} must be non-negative")
-    return result
-
-
-def integer(value: str, field: str) -> int:
-    result = number(value, field)
-    if not result.is_integer():
-        raise ValueError(f"{field} must be an integer")
-    return int(result)
-
-
-def normalize(path: Path) -> dict[str, Any]:
-    with path.open(newline="", encoding="utf-8") as stream:
+def normalize(path):
+    records, seen = [], set()
+    with path.open(newline="", encoding="utf-8-sig") as stream:
         reader = csv.DictReader(stream)
-        headers = set(reader.fieldnames or ())
-        missing = REQUIRED - headers
-        if missing:
-            raise ValueError(f"missing CSV columns: {', '.join(sorted(missing))}")
-        rows = list(reader)
-    if not rows:
-        raise ValueError("CSV has no run records")
-    records = []
-    for index, row in enumerate(rows, 2):
-        if any(not row.get(field, "").strip() for field in REQUIRED):
-            raise ValueError(f"row {index} has an empty required field")
-        record = {
-            "record_type": "public_run_metadata",
-            "task": {
-                "id": "corgi-beach-ball-v2",
-                "title": "Corgi vs. beach ball v2",
-                "source_url": "https://blenderbench.realityreprojector.com/tasks/corgi-beach-ball",
-            },
-            "run": {
+        # The original Corgi CSV called model_url "mode_url".
+        headers = [
+            "model_url" if h == "mode_url" else h for h in reader.fieldnames or ()
+        ]
+        if len(set(headers)) != len(headers) or set(FIELDS) - set(headers):
+            raise ValueError(f"expected unique columns including {', '.join(FIELDS)}")
+        reader.fieldnames = headers
+        for index, row in enumerate(reader, 2):
+            if (
+                None in row
+                or None in row.values()
+                or any(not (row.get(k) or "").strip() for k in FIELDS)
+            ):
+                raise ValueError(f"row {index} has missing or extra fields")
+            row = {k: v.strip() for k, v in row.items()}
+            link = row["run_url"]
+            if (
+                not link.startswith(BASE + "/runs/")
+                or not row["model_url"].startswith(BASE + "/models/")
+                or not all(
+                    re.fullmatch(r"[\w.-]+", row[k].split("/", 4)[-1])
+                    for k in ("run_url", "model_url")
+                )
+                or link in seen
+            ):
+                raise ValueError(f"row {index} has duplicate or invalid links")
+            seen.add(link)
+            slug, sep, run_id = link.removeprefix(BASE + "/runs/").partition("__")
+            task_id = row.get("task_id") or (
+                "corgi-beach-ball-v2" if slug == "corgi-beach-ball" else ""
+            )
+            if (
+                not sep
+                or not run_id
+                or not re.fullmatch(r"[a-z0-9-]+", slug)
+                or not re.fullmatch(slug + r"-v[0-9]+", task_id)
+            ):
+                raise ValueError(f"row {index} needs a matching task_id ending in -vN")
+            run = {
                 "model_id": row["model"],
-                "run_date": row["run_date"],
-                "cost_usd": number(row["cost_usd"], "cost_usd"),
-                "duration_seconds": number(row["duration_s"], "duration_s"),
-                "tool_calls": integer(row["tool_calls"], "tool_calls"),
-                "turns": integer(row["turns"], "turns"),
-                "visible_image_call_labels": integer(
-                    row["visible_image_call_labels"], "visible_image_call_labels"
-                ),
-                "mode_url": row["mode_url"],
-                "run_url": row["run_url"],
-            },
-            "provenance": {
-                "source_csv": str(path),
-                "source_kind": "public_site_observation",
-                "site_status": "ok",
-                "evidence_level": "C",
-            },
-            "hard_checks": None,
-            "unmeasured": [
-                "editable_geometry",
-                "topology",
-                "material_channel_links",
-                "clean_reopen",
-                "unseen_view",
-                "manufacturing_or_animation_gates",
-            ],
-        }
-        records.append(record)
+                "run_date": date.fromisoformat(row["run_date"]).isoformat(),
+                "model_url": row["model_url"],
+                "run_url": link,
+                "cost_usd": float(row["cost_usd"]),
+                "duration_seconds": float(row["duration_s"]),
+                **{
+                    k: int(row[k])
+                    for k in ("tool_calls", "turns", "visible_image_call_labels")
+                },
+            }
+            if any(
+                isinstance(v, (int, float)) and (v < 0 or not math.isfinite(v))
+                for v in run.values()
+            ):
+                raise ValueError(f"row {index} needs finite nonnegative measurements")
+            task = {"id": task_id, "source_url": f"{BASE}/tasks/{slug}"}
+            if records and records[0]["task"] != task:
+                raise ValueError("use one CSV per task version")
+            records.append(
+                {
+                    "record_type": "public_run_metadata",
+                    "task": task,
+                    "run": run,
+                    "provenance": {
+                        "source_csv": path.name,
+                        "source_kind": "public_site_observation",
+                        "evidence_level": "C",
+                    },
+                    "hard_checks": None,
+                }
+            )
+    if not records:
+        raise ValueError("CSV has no run records")
     by_model = {}
     for record in records:
-        model = record["run"]["model_id"]
-        by_model.setdefault(model, []).append(record["run"])
-    summary = []
-    for model, runs in sorted(by_model.items()):
-        summary.append(
-            {
-                "model_id": model,
-                "records": len(runs),
-                "cost_usd_median": statistics.median(r["cost_usd"] for r in runs),
-                "duration_seconds_median": statistics.median(
-                    r["duration_seconds"] for r in runs
-                ),
-                "tool_calls_median": statistics.median(r["tool_calls"] for r in runs),
-                "turns_median": statistics.median(r["turns"] for r in runs),
-            }
-        )
+        run = record["run"]
+        by_model.setdefault(run["model_id"], []).append(run)
+    summary = [
+        {
+            "model_id": model,
+            "records": len(runs),
+            **{
+                f"{key}_median": statistics.median(run[key] for run in runs)
+                for key in ("cost_usd", "duration_seconds", "tool_calls", "turns")
+            },
+        }
+        for model, runs in sorted(by_model.items())
+    ]
     return {
         "schema_version": 1,
-        "title": "Observed BlenderBench run metadata",
         "task": records[0]["task"],
-        "comparison_warning": "Metadata is real public run evidence. hard_checks is null because this import did not inspect editable artifacts.",
+        "comparison_warning": "Public observations only. No editable asset checks were performed.",
         "records": records,
         "summary": summary,
     }
 
 
-def main() -> int:
+def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--csv", type=Path, default=Path("docs/research/corgi.csv"))
+    parser.add_argument("--csv", type=Path, default=DEFAULT)
     parser.add_argument("--output", type=Path, required=True)
     args = parser.parse_args()
-    result = normalize(args.csv)
-    args.output.parent.mkdir(parents=True, exist_ok=True)
-    args.output.write_text(
-        json.dumps(result, indent=2, ensure_ascii=False) + "\n", encoding="utf-8"
-    )
+    try:
+        if args.csv.resolve() == args.output.resolve():
+            raise ValueError("choose an output separate from the input CSV")
+        result = normalize(args.csv)
+        args.output.parent.mkdir(parents=True, exist_ok=True)
+        args.output.write_text(
+            json.dumps(result, indent=2, ensure_ascii=False) + "\n", encoding="utf-8"
+        )
+    except (OSError, ValueError, csv.Error) as exc:
+        parser.error(str(exc))
     print(f"wrote {args.output} records={len(result['records'])}")
-    return 0
 
 
 if __name__ == "__main__":
-    raise SystemExit(main())
+    main()

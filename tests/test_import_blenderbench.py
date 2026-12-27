@@ -1,48 +1,58 @@
-import csv
 import json
 import tempfile
 import unittest
 from pathlib import Path
 
-from tools import import_blenderbench
-
-ROOT = Path(__file__).resolve().parents[1]
+from tools.import_blenderbench import DEFAULT, normalize
 
 
 class ImportBlenderBenchTests(unittest.TestCase):
-    def test_real_csv_normalizes_five_observed_runs_without_checks(self):
-        result = import_blenderbench.normalize(ROOT / "docs/research/corgi.csv")
-        self.assertEqual(len(result["records"]), 5)
-        self.assertEqual(len(result["summary"]), 5)
-        self.assertTrue(
-            all(record["hard_checks"] is None for record in result["records"])
-        )
-        self.assertTrue(
-            all(
-                record["provenance"]["evidence_level"] == "C"
-                for record in result["records"]
+    def test_exact_regeneration_with_links_and_no_measurements(self):
+        value = normalize(DEFAULT)
+        snapshot = DEFAULT.with_name("real-blenderbench-runs.json")
+        self.assertEqual(value, json.loads(snapshot.read_text(encoding="utf-8")))
+        self.assertEqual(len(value["records"]), 5)
+        self.assertEqual(len(value["summary"]), 5)
+        for record in value["records"]:
+            self.assertIsNone(record["hard_checks"])
+            self.assertEqual(record["provenance"]["evidence_level"], "C")
+            self.assertIn("/models/", record["run"]["model_url"])
+            self.assertIn("/runs/", record["run"]["run_url"])
+
+    def test_legacy_header_and_another_task(self):
+        header, row = DEFAULT.read_text().splitlines()[:2]
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "input.csv"
+            path.write_text(
+                header.replace("model_url", "mode_url")
+                + "\n"
+                + row.replace("corgi-beach-ball", "another-task")
             )
-        )
-        self.assertEqual(result["records"][0]["run"]["tool_calls"], 27)
+            record = normalize(path)["records"][0]
+            self.assertEqual(record["task"]["id"], "another-task-v2")
+            self.assertTrue(record["task"]["source_url"].endswith("/another-task"))
 
-    def test_missing_required_column_is_rejected(self):
+    def test_reject_malformed_rows(self):
+        header, row = DEFAULT.read_text().splitlines()[:2]
         with tempfile.TemporaryDirectory() as tmp:
-            path = Path(tmp) / "bad.csv"
-            with path.open("w", newline="", encoding="utf-8") as stream:
-                writer = csv.writer(stream)
-                writer.writerow(["model"])
-                writer.writerow(["fixture"])
+            path = Path(tmp) / "input.csv"
+            for sample in [
+                "",
+                row.rsplit(",", 1)[0],
+                row + "\n" + row,
+                row.replace("4.09", "nan"),
+                row.replace("4.09", "-1"),
+                row.replace("2026-12-15", "2026-12-40"),
+                row.replace("/runs/", "/tasks/"),
+                row.replace("corgi-beach-ball-v2", "incorrect-v2"),
+            ]:
+                path.write_text(header + "\n" + sample)
+                with self.subTest(sample=sample), self.assertRaises(ValueError):
+                    normalize(path)
+
+    def test_missing_header_is_rejected(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "input.csv"
+            path.write_text("model\nfixture\n")
             with self.assertRaises(ValueError):
-                import_blenderbench.normalize(path)
-
-    def test_generated_json_round_trips(self):
-        result = import_blenderbench.normalize(ROOT / "docs/research/corgi.csv")
-        with tempfile.TemporaryDirectory() as tmp:
-            path = Path(tmp) / "runs.json"
-            path.write_text(json.dumps(result), encoding="utf-8")
-            loaded = json.loads(path.read_text())
-            self.assertEqual(loaded["records"][2]["run"]["model_id"], "GPT-6.3 Astra")
-
-
-if __name__ == "__main__":
-    unittest.main()
+                normalize(path)

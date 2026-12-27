@@ -5,15 +5,15 @@ This is a real Blender 5.x fixture. One cube face is flipped, so a beauty render
 Run it in clean background processes
 
 ```sh
-blender --background --factory-startup --python build.py -- --out out
-blender --background --factory-startup --python check.py -- --blend out/bad.blend
+blender -b --factory-startup --disable-autoexec --python-exit-code 2 -P build.py -- --out out
+blender -b --factory-startup --disable-autoexec --python-exit-code 2 -P check.py -- --blend out/bad.blend
 # exit 1 is expected
-blender --background --factory-startup --python repair.py -- --blend out/bad.blend --out out/fixed.blend
-blender --background --factory-startup --python check.py -- --blend out/fixed.blend
+blender -b --factory-startup --disable-autoexec --python-exit-code 2 -P repair.py -- --blend out/bad.blend --out out/fixed.blend
+blender -b --factory-startup --disable-autoexec --python-exit-code 2 -P check.py -- --blend out/fixed.blend
 # exit 0
 ```
 
-The check uses polygon normals and face centers in object space. It does not trust a render or a material preview as evidence. The repair flips only faces whose normals point toward the mesh centroid.
+This test uses face normals relative to the center of a convex cube. Do not apply its centroid rule to concave meshes.
 
 Useful Agent prompt
 

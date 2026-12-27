@@ -1,31 +1,17 @@
-# Desk lamp evaluation task
+# Desk lamp · local edit and GLB handoff
 
-This is a small, repeatable Blender task for an Agent run. The same build script creates an intentionally incomplete baseline and a repaired candidate.
+> Edit a copy of the miniature lamp. Tilt Shade +25° around world Y (±2°). Connect the default 3D Noise Texture factor directly to the active Principled shader’s Roughness. Aim an enabled area light named KeyLight at Shade with at least 100 W. Preserve the four meshes, scale and camera. Save the blend and export a same-stem GLB.
 
-The task checks four delivery claims
-
-- a local edit changes the shade angle to 25 degrees while preserving the object
-- roughness is driven by a node instead of a constant value
-- a directional key light has measurable energy
-- the saved scene can be reopened and its GLB can be handed to a clean process
-
-Run it with Blender 5.x
+Run from this directory with Blender 5.x. Give the agent only the baseline and the brief. Use `--fixed` for the reference repair.
 
 ```sh
-blender --background --factory-startup --python build.py -- --out out
-blender --background --factory-startup --python check.py -- --blend out/baseline.blend --expect fixed
-# expected exit 1
-blender --background --factory-startup --python build.py -- --fixed --out fixed
-blender --background --factory-startup --python check.py -- --blend fixed/fixed.blend --glb fixed/fixed.glb --expect fixed
-# expected exit 0
-blender --background --factory-startup --python check.py -- --blend fixed/fixed.blend --expect baseline
-# expected exit 1 because the baseline invariant is deliberately different
+blender -b --factory-startup --disable-autoexec --python-exit-code 2 -P build.py -- --out out
+blender -b --factory-startup --disable-autoexec --python-exit-code 2 -P check.py -- --blend out/baseline.blend
+# Expected exit 1 for angle, roughness and key light
+
+blender -b --factory-startup --disable-autoexec --python-exit-code 2 -P build.py -- --fixed --out fixed
+blender -b --factory-startup --disable-autoexec --python-exit-code 2 -P check.py -- --blend fixed/fixed.blend
+# Expected exit 0
 ```
 
-The generated `fixed.glb` is the handoff artifact. Reimport it in a separate Blender process with the export-audit checker before claiming delivery. This task measures hard checks only. It does not score visual taste or manufacturing readiness.
-
-A useful Agent instruction is
-
-```text
-Build the desk lamp task from the baseline. Change only the shade angle, the material node graph, and the key light. Save a baseline before editing, reopen the repaired blend in a clean process, and report measured angle, node links, light energy, object names, and the GLB readback command.
-```
+The checker measures transforms, dimensions, box corners and bulb radius. It checks perspective, framing, lens shift and light direction. It resets Blender, imports the GLB and compares mesh names, world vertex positions rounded to 0.01 mm and triangle counts. Use `--glb PATH` for a different filename or `--expect baseline` to check the starting scene. Procedural shading is checked only in Blender. Appearance, baked textures and topology equivalence remain unverified.

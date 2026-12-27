@@ -1,14 +1,14 @@
 # Unapplied scale failure
 
-This fixture exposes a common export mistake. The bad Blender file has a non-unit object scale, which makes downstream dimensions depend on the importer.
+The baseline has non-unit object scale. Apply it while preserving dimensions of 4 × 1 × 2 scene units. This check runs in Blender before export.
 
 Run with Blender 5.x
 
-    blender --background --factory-startup --python build.py -- --out out
-    blender --background --factory-startup --python check.py -- --blend out/bad.blend
+    blender -b --factory-startup --disable-autoexec --python-exit-code 2 -P build.py -- --out out
+    blender -b --factory-startup --disable-autoexec --python-exit-code 2 -P check.py -- --blend out/bad.blend
     # expected FAIL unapplied_scale
-    blender --background --factory-startup --python build.py -- --out out --fixed
-    blender --background --factory-startup --python check.py -- --blend out/fixed.blend
+    blender -b --factory-startup --disable-autoexec --python-exit-code 2 -P build.py -- --out out --fixed
+    blender -b --factory-startup --disable-autoexec --python-exit-code 2 -P check.py -- --blend out/fixed.blend
     # expected PASS
 
 Repair prompt

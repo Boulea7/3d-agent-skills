@@ -31,6 +31,13 @@
           1.0
         ]
       ],
+      "transform": "AgX",
+      "look": "AgX - Medium High Contrast",
+      "dof": true,
+      "shift": [
+        0.0,
+        0.0
+      ],
       "exposure": 0.0,
       "lens_mm": 53.0,
       "sensor_mm": 36.0,
@@ -41,7 +48,12 @@
         900
       ]
     },
-    "camera_hash": "6ed4713db9af2675bfa98f3326bfd6fad6816ffc03fbcd549d7ee09031a7e844"
+    "camera_hash": "a7485186fcdeaf3bbf7351524c45df3f8a9976b24b68f28ddddc4b8d61bdf647",
+    "detail": true,
+    "lighting": true,
+    "blender": "5.3.1",
+    "max_samples": 24,
+    "png_sha256": "1e99de1e65bc3821e427d8c27a8ba643478c6a70ed110d6f3576a60f59c45b81"
   },
   "01": {
     "objects": 634,
@@ -75,6 +87,13 @@
           1.0
         ]
       ],
+      "transform": "AgX",
+      "look": "AgX - Medium High Contrast",
+      "dof": true,
+      "shift": [
+        0.0,
+        0.0
+      ],
       "exposure": 0.0,
       "lens_mm": 53.0,
       "sensor_mm": 36.0,
@@ -85,7 +104,12 @@
         900
       ]
     },
-    "camera_hash": "6ed4713db9af2675bfa98f3326bfd6fad6816ffc03fbcd549d7ee09031a7e844"
+    "camera_hash": "a7485186fcdeaf3bbf7351524c45df3f8a9976b24b68f28ddddc4b8d61bdf647",
+    "detail": false,
+    "lighting": true,
+    "blender": "5.3.1",
+    "max_samples": 24,
+    "png_sha256": "4e5f52b58f13c5074df9a627610f2ff23c981e997697c978ca6b479782be31bc"
   },
   "10": {
     "objects": 634,
@@ -119,6 +143,13 @@
           1.0
         ]
       ],
+      "transform": "AgX",
+      "look": "AgX - Medium High Contrast",
+      "dof": true,
+      "shift": [
+        0.0,
+        0.0
+      ],
       "exposure": 0.0,
       "lens_mm": 53.0,
       "sensor_mm": 36.0,
@@ -129,7 +160,12 @@
         900
       ]
     },
-    "camera_hash": "6ed4713db9af2675bfa98f3326bfd6fad6816ffc03fbcd549d7ee09031a7e844"
+    "camera_hash": "a7485186fcdeaf3bbf7351524c45df3f8a9976b24b68f28ddddc4b8d61bdf647",
+    "detail": true,
+    "lighting": false,
+    "blender": "5.3.1",
+    "max_samples": 24,
+    "png_sha256": "06c90cf1d751de544aba01c6e917306ec2a233b501716a6688ea95d47604353e"
   },
   "00": {
     "objects": 634,
@@ -163,6 +199,13 @@
           1.0
         ]
       ],
+      "transform": "AgX",
+      "look": "AgX - Medium High Contrast",
+      "dof": true,
+      "shift": [
+        0.0,
+        0.0
+      ],
       "exposure": 0.0,
       "lens_mm": 53.0,
       "sensor_mm": 36.0,
@@ -173,7 +216,12 @@
         900
       ]
     },
-    "camera_hash": "6ed4713db9af2675bfa98f3326bfd6fad6816ffc03fbcd549d7ee09031a7e844"
+    "camera_hash": "a7485186fcdeaf3bbf7351524c45df3f8a9976b24b68f28ddddc4b8d61bdf647",
+    "detail": false,
+    "lighting": false,
+    "blender": "5.3.1",
+    "max_samples": 24,
+    "png_sha256": "09e5d742a57b9fd39b870a90118ac7fab7cc9a9239c68c86148da1c5ce2fe533"
   },
   "rear": {
     "objects": 634,
@@ -207,6 +255,13 @@
           1.0
         ]
       ],
+      "transform": "AgX",
+      "look": "AgX - Medium High Contrast",
+      "dof": true,
+      "shift": [
+        0.0,
+        0.0
+      ],
       "exposure": 0.0,
       "lens_mm": 53.0,
       "sensor_mm": 36.0,
@@ -217,6 +272,11 @@
         900
       ]
     },
-    "camera_hash": "e4ffabc3ffcf009d7c74ad844012f3bf18c9745d6779a9364ed2b327b0603ca6"
+    "camera_hash": "25f268cd4bceb85a6bc94ee5a01abf3357204c6b3c8b22f18274696e55bd4dbb",
+    "detail": true,
+    "lighting": true,
+    "blender": "5.3.1",
+    "max_samples": 24,
+    "png_sha256": "548a72d558cfd25e288a807080090f17b924488779a3b94f46e672e49b906ce8"
   }
 }

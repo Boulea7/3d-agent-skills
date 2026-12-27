@@ -1,24 +1,11 @@
-# 已发布的跨基准观察
+# 三个基准，三种读法
 
-这份表把仓库已经记录的 AA-3D、BlenderArena 和 BlenderWorld 数值整理成机器可读数据。它们来自不同任务、客户端和评分规则，因此不能并入 BlenderBench Corgi v2 的硬检查榜单。
+[九条原始指标与出处](public-benchmark-observations.json) · [五款模型的使用建议](models.md) · [单次运行记录](real-runs.md)
 
-数据文件见 [`public-benchmark-observations.json`](public-benchmark-observations.json)。原始来源仍以论文或基准页面为准。
+| 基准与测量对象 | 论文或榜单中的模型 | 结果 | 如何解读 |
+| --- | --- | --- | --- |
+| [AA-3D v2](https://artificialanalysis.ai/evaluations/aa-3d) · Three.js 交互体验 | GPT-6.3 Astra / Claude Opus 5.6 / 5.5 | Elo 1360 / 1246 / 1115 | 盲选与任务失败共同影响分数。三者为 Max，两个 Opus 使用 Default Fallback。区间见 JSON。 |
+| [BlenderArena 表 1](https://arxiv.org/html/2612.19785#S5) · 工程任务 | GPT-6 Astra / Claude Opus 5.5 | 逐题平均 70.7 / 58.0，分组平均 71.2 / 59.0 | 共 202 题，两款各有 200 题计分，含零分。分组平均给 20 个方向相同权重。 |
+| [BlenderWorld 表 2](https://arxiv.org/html/2610.23986v1#S4) · 多视图与需求满足度 | GPT-6-Astra | 综合分 79.9，完整满足率 42.2% | 223 个任务，2,651 条判据。高均分仍会掩盖关键要求遗漏。 |
 
-| 模型 | 基准 | 指标 | 数值 | 样本 | 证据 |
-| --- | --- | --- | ---: | ---: | --- |
-| GPT-6.3 Astra | AA-3D v2 | Max preference | 1360 | — | B |
-| Claude Opus 5.6 | AA-3D v2 | Max preference | 1246 | — | B |
-| Claude Opus 5.5 | AA-3D v2 | Max preference | 1115 | — | B |
-| first-generation Astra | BlenderArena | Per-task average | 70.7 | 200 | B |
-| first-generation Astra | BlenderArena | Category average | 71.2 | 200 | B |
-| Claude Opus 5.5 | BlenderArena | Per-task average | 58.0 | 200 | B |
-| Claude Opus 5.5 | BlenderArena | Category average | 59.0 | 200 | B |
-| first-generation Astra | BlenderWorld | Composite score | 79.9 | 223 tasks / 2651 criteria | B |
-| first-generation Astra | BlenderWorld | Fully satisfied task rate | 42.2% | 223 tasks | B |
-
-## 解释边界
-
-- AA-3D v2 测的是 Three.js 交互偏好，不是 Blender 工程验收。
-- BlenderArena 表格使用首代 Astra 和 Opus 5.5，首代 Astra 不能改写成 GPT-6 Astra。
-- BlenderWorld 的综合分和完整满足率不能替代本仓库的几何、材质、导出和重开检查。
-- 所有记录保留了原始链接和限制条件。它们可用于设计跨模型实验的先验，不能作为同题等预算排行榜。
+快照日期为 2026-12-27（北京时间）。JSON 保留论文表中的名称拼写，未外推至其他版本。不同任务、客户端和计分规则分别解读，勿将这些汇总值导入单次运行报告。
