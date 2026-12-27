@@ -11,7 +11,7 @@ ROOT = Path(__file__).resolve().parents[1]
 class LinkTests(unittest.TestCase):
     def test_markdown_dependencies(self):
         pages = list(ROOT.glob("*.md"))
-        for folder in ("skills", "docs", "examples", "release"):
+        for folder in ("skills", "docs", "examples", "media", "release"):
             pages.extend((ROOT / folder).rglob("*.md"))
         for page in pages:
             relative = page.relative_to(ROOT)

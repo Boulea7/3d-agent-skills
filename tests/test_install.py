@@ -27,16 +27,16 @@ class InstallTests(unittest.TestCase):
         return result.stdout
 
     def test_clean_dry_run_and_check(self):
-        self.assertEqual(self.install("all", "--dry-run").count("INSTALL "), 6)
+        self.assertEqual(self.install("all", "--dry-run").count("INSTALL "), 8)
         self.install("all", "--check", expect=1)
         self.assertFalse(list(self.home.iterdir()))
 
     def test_personal_and_idempotence(self):
         self.install("all")
         files = list(self.home.rglob("SKILL.md"))
-        self.assertEqual(len(files), 6)
+        self.assertEqual(len(files), 8)
         before = {f: f.stat().st_mtime_ns for f in files}
-        self.assertEqual(self.install("all").count("OK "), 6)
+        self.assertEqual(self.install("all").count("OK "), 8)
         self.install("all", "--check")
         for f in files:
             self.assertEqual(
@@ -48,9 +48,19 @@ class InstallTests(unittest.TestCase):
     def test_project_has_shared_root(self):
         self.install("all", "--project", ".", "--skill", "build-3d")
         expected = {
-            self.home / d / "skills/build-3d/SKILL.md" for d in [".agents", ".claude"]
+            self.home / d / "skills/build-3d/SKILL.md"
+            for d in [".agents", ".claude", ".github"]
         }
         self.assertSetEqual(set(self.home.rglob("SKILL.md")), expected)
+
+    def test_copilot_uses_its_native_folder_in_each_scope(self):
+        self.install("copilot", "--skill", "brief-3d")
+        self.install("copilot", "--project", ".", "--skill", "build-3d")
+        expected = {
+            self.home / ".copilot/skills/brief-3d/SKILL.md",
+            self.home / ".github/skills/build-3d/SKILL.md",
+        }
+        self.assertEqual(set(self.home.rglob("SKILL.md")), expected)
 
     def test_conflict_preflight_and_backup(self):
         existing = self.home / ".claude/skills/build-3d"

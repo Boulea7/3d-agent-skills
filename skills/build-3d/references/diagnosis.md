@@ -1,16 +1,12 @@
-# Pick the matching symptom
+# Choose a test for each goal
 
-Keep the same camera, crop, exposure and output transform unless testing one of them. Save a baseline. For a small agent, run one row, compare, keep or revert.
+Lock the view and exposure. Change one variable and compare.
 
-| Symptom | Test and repair |
-|---|---|
-| Good overview, crude close-up | Give each zone a scale anchor, a walk-in view and one working detail. Inspect a wall return, a joint and the route between zones. Trace a second section across the first. Keep exploded views separate. |
-| Looks generic | Compare three tiny silhouettes with different proportions or empty spaces. Keep the most identifiable one that serves the brief. Repeat support pieces, reserve variation for a focal point and one consequence of use. |
-| Floats, clips or falls apart | Use clay, side and underside views. Measure contacts, clearances and pivots through the full motion. Fix geometry before adding occlusion. For CAD change a parameter and remeasure mating features. |
-| Everything looks plastic | Sweep a broad bright card past the surface. Paint insulates, exposed metal reflects. Constant values suit uniform surfaces. Align a chip across color, roughness, normal and metalness only where each changes. Check UV scale, tangent convention and non-color data. |
-| Flat or muddy | Isolate the main source, then restore motivated bounce. Try a larger source for softer edges. Preserve dark detail. If shadows look dirty, check whether AO is applied twice. Wet surfaces need something to reflect. |
-| Weather looks pasted on | Choose where water collects, what stays sheltered and how contrast fades with distance. Check reflections beyond the frame, fog against bright windows and motion over time. |
-| Style lost | At thumbnail size test the silhouette, value groups and a limited palette. Disable grain, bloom, depth of field and wear. Restore only effects that help. Scrub for flickering lines and highlights. |
-| Export differs | Measure world dimensions in target units. Check axes, linked files, normals, channels, color conversion, rig and instances after import. Test target camera and device. Record frame times for interactive work. |
+- **Shape** · Compare small silhouettes. Echo one curve or angle across parts. Check joints in motion, fit in a second section.
+- **Surface** · Sweep a light across the bevel. Keep intact paint dielectric. Vary roughness where hands rub. Check normal orientation and UV scale on import.
+- **Light** · Isolate the key. Restore bounce and check contact shadows before filters.
+- **World** · Stage the route at eye level. Trace rain from source to drain. Let the sky reflect in wet patches. Separate distant values with haze.
+- **Style** · Compare value groups at thumbnail size. Restore only effects that guide attention. Scrub for shimmer.
+- **Cost** · Replay the busiest shot. Time frames on device or renders offline. Compare the same crop after simplifying.
 
-Give a reviewer the brief, references and unlabeled outputs. Ask for location, evidence, consequence and a falsifiable retest. Confirm suspected asymmetry against object transforms or a third view before moving parts. No helper available? Recheck the saved output yourself and say so.
+For independent review, give a fresh agent the brief and unlabeled views. Ask where to improve, then retest. Without vision, report measurements and defer visual judgment.

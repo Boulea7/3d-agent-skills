@@ -1,48 +1,34 @@
-# 3D Agent Skills
+# [![3D Agent Skills](media/banner.webp)](media/)
 
-[中文](README.md) · [English](README.en.md) · 日本語　|　[導入ガイド](docs/install.md) · [資料一覧](docs/README.md) · [リリース](https://github.com/Boulea7/3d-agent-skills/releases) · [MIT](LICENSE)
+[中文](README.md) · [English](README.en.md) · 日本語 · [資料](docs/README.md) · [リリース](https://github.com/Boulea7/3d-agent-skills/releases) · [MIT](LICENSE)
 
-Codex、Claude Code、Antigravity 向けの 2 つのスキルです。アイデアを制作指示にまとめ、編集可能な 3D シーンを作り、書き出したデータを検証します。片方だけでも使えます。
+Codex、Claude Code、Antigravity、VS Code Copilot で使える、独立した 2 つの 3D スキルです。
 
-| 均一な環境光 | 暖色と寒色のライトを使った照明 |
-| :---: | :---: |
-| ![白い環境光で照らした港のラジオ](examples/radio/10.png) | ![同じラジオの取っ手と濡れた石に映る光](examples/radio/11.png) |
+**[brief-3d](skills/brief-3d/SKILL.md)**　雨上がりの海辺の信号所を Blender で作るための指示を書いてください。橋のたもと、手すりのそば、入口の内側で何を見せるか決めてください。
 
-取っ手の縁と濡れた石の反射に注目してください。形状、材質、カメラ、露出を固定し、照明だけを変えています。[Blender で再現する](examples/radio/) · [背面を見る](examples/radio/rear.png)
-
-ソースをダウンロードし、`examples/radio/index.html` を開くと、スライダーで比較できます。
+**[build-3d](skills/build-3d/SKILL.md)**　その指示に沿って編集可能なシーンを作ってください。遠くからでも屋根のホーンが分かり、近づくと丸めた縁に空の光が映るように。軽量化後も同じ構図で確認してください。
 
 ## インストール
 
 ```sh
 git clone https://github.com/Boulea7/3d-agent-skills.git
 cd 3d-agent-skills
-python3 install.py codex --dry-run
 python3 install.py codex
 python3 install.py codex --check
 ```
 
-`codex` の代わりに `claude`、`antigravity`、`all` を指定できます。プロジェクトを限定するには `--project /path/to/project`、片方だけなら `--skill build-3d` を追加します。
+[軽量版 ZIP](https://github.com/Boulea7/3d-agent-skills/releases/latest/download/3d-agent-skills-lite.zip) を展開したフォルダーで、最後の 2 行だけ実行しても導入できます。`codex` の代わりに `claude`、`antigravity`、`copilot`、`all` も指定できます。[プロジェクトへの導入と更新](docs/install.md)
 
-導入には Python 3 の標準ライブラリだけを使います。同名のスキルと内容が異なる場合は書き込み前に停止します。作例の再現には Blender 5.x が必要です。[更新手順](docs/install.md)
+## ホーンの縁は何分割？
 
-## 試してみる
+| 遠景 · 32 分割 | 近景 · 64 分割 |
+| :---: | :---: |
+| ![屋根の上のアンテナとホーン](examples/signal/far-32.webp) | ![真鍮の縁、さび、赤い金具](examples/signal/near-64.webp) |
 
-**[brief-3d](skills/brief-3d/SKILL.md) · プロンプトの作成**
+どちらも Blender でレンダリングした画像です。近景でもホーンの円周を [32 分割](examples/signal/near-32.webp)にすると、縁の誤差は 0.32 から 1.28 ピクセルに増えます。[オフライン版をダウンロード](https://github.com/Boulea7/3d-agent-skills/releases/latest/download/signal-station.html)すると、距離、バンプ、粗さ、照明を切り替えて比較できます。[再現手順](examples/signal/)
 
-> 「雨上がりの港に置かれたラジオ」を Blender 用の制作指示にまとめてください。オレンジ色の取っ手は残し、寸法の仮定を明記してください。各工程に確認方法と修正案を添え、プロンプトだけを返してください。
+- **画づくり**　[絵コンテから負荷の計測まで](docs/workshop/quality.md) · [照明の比較](examples/radio/) · [プロンプト集](docs/prompt-cards.md)
+- **出典**　[元動画の検証](docs/video.md) · [モデルと論文](docs/research/models.md) · [コミュニティ](docs/research/community.md)
+- **評価**　[複数課題の比較](docs/cross-task-evaluation.md) · [公開記録 5 件](docs/research/real-runs.md) · [ローカル検証](CONTRIBUTING.md)
 
-**[build-3d](skills/build-3d/SKILL.md) · 制作、修正、レビュー**
-
-> 指示に沿ってラジオを作ってください。側面から取っ手の隙間を測り、背面の継ぎ目を確認してください。編集可能なファイルを開き直し、測定値と根拠、未確認の項目を報告してください。
-
-## 目的別ガイド
-
-| 目的 | 参考資料 |
-| --- | --- |
-| 違和感の原因を探る | [プロンプト集](docs/prompt-cards.md) · [診断表](skills/build-3d/references/diagnosis.md) · [Blender の失敗例 8 件](examples/blender-failures/) |
-| 材質や書き出しを確認する | [ホーローの表札](examples/enamel/) · [焦点距離の比較](examples/calibration/) · [GLB の再読み込み](examples/export-audit/) |
-| モデルを比較する | [タスク別レポート](docs/cross-task-evaluation.md) · [卓上ランプ](examples/blender-tasks/desk-lamp/) · [カメラと照明](examples/blender-tasks/camera-lighting/) |
-| 出典をたどる | [動画の検証](docs/video.md) · [論文と評価](docs/research/models.md) · [公開実行記録 5 件](docs/research/real-runs-report.md) |
-
-公開記録は 1 課題分で、編集用ファイルは未検証です。複数課題の集計例には模擬データを使っています。調査資料の多くは中国語です。[ローカル検証と貢献方法](CONTRIBUTING.md)
+公開記録は 1 課題分で、編集用ファイルは未検証です。複数課題の集計例には模擬データを使っています。資料の多くは中国語です。

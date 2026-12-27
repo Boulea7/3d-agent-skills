@@ -1,0 +1,92 @@
+{
+  "blender": "5.3.1",
+  "width": 1024,
+  "height": 768,
+  "samples": 24,
+  "rows": [
+    {
+      "view": "near",
+      "segments": 16,
+      "bell_triangles": 1984,
+      "rim_px": 5.077,
+      "scene_triangles": 58592,
+      "seconds": 34.198,
+      "webp_sha256": "b9eabfb8b9ce3b5cf30a2f81bf3516e9cfe91c394f2a4745ec2a1796673e226e"
+    },
+    {
+      "view": "far",
+      "segments": 16,
+      "bell_triangles": 1984,
+      "rim_px": 0.928,
+      "scene_triangles": 58592,
+      "seconds": 33.633,
+      "webp_sha256": "d6599b8c31a1a327580b4e5d7ec3a31a524930e462cbecc0e011a8eeadb1d880"
+    },
+    {
+      "view": "near",
+      "segments": 32,
+      "bell_triangles": 3968,
+      "rim_px": 1.278,
+      "scene_triangles": 60576,
+      "seconds": 25.972,
+      "webp_sha256": "7b25d25aced9b5bca60255f91a0682e70bbb3dd808a300add6206633511be483"
+    },
+    {
+      "view": "far",
+      "segments": 32,
+      "bell_triangles": 3968,
+      "rim_px": 0.232,
+      "scene_triangles": 60576,
+      "seconds": 19.784,
+      "webp_sha256": "37963bc3ea6a612d1857eecc528f9949ed47aeb9f24b9c3846ba340313a67ea4"
+    },
+    {
+      "view": "near",
+      "segments": 64,
+      "bell_triangles": 7936,
+      "rim_px": 0.32,
+      "scene_triangles": 64544,
+      "seconds": 23.542,
+      "webp_sha256": "3064c02c7ed42227adad90b4517b4ad1bb6388f9e98e9ea3a6a9f9e786ed2f1c"
+    },
+    {
+      "view": "far",
+      "segments": 64,
+      "bell_triangles": 7936,
+      "rim_px": 0.058,
+      "scene_triangles": 64544,
+      "seconds": 42.371,
+      "webp_sha256": "663ebee58b65cad9b871e21a0790a63673e20546de5c7b4f12402b1db6212576"
+    },
+    {
+      "view": "near",
+      "segments": 192,
+      "bell_triangles": 23808,
+      "rim_px": 0.036,
+      "scene_triangles": 80416,
+      "seconds": 42.394,
+      "webp_sha256": "0969915762f2ca0d03f87ff5bc67a97463c594c21fc7a7786debb27fef9d42d1"
+    },
+    {
+      "view": "far",
+      "segments": 192,
+      "bell_triangles": 23808,
+      "rim_px": 0.006,
+      "scene_triangles": 80416,
+      "seconds": 28.506,
+      "webp_sha256": "02f9a03f69bfd97f6d7f7a69d7430e3b061638e0dee5578d07543d805f2162b9"
+    }
+  ],
+  "surface": {
+    "blend": "near-64.blend",
+    "width": 576,
+    "height": 396,
+    "samples": 24,
+    "webp_sha256": {
+      "lit.webp": "b4dc3a71ef02e466995e0eda21e2174c265335f9450bf20043194fd01d0ffec8",
+      "smooth.webp": "c38b75d8ce45b5df7723a4350940bcec89d7873836b2c6b5da386d1a65d607f3",
+      "matte.webp": "daf9ef88bf96fe2a3bf723e035d49bf766712027d196d3a754dbe1931692e715",
+      "no-strip.webp": "d0a4c45297703f251131f68f43561aa26fdedeec6583c5587fe4b63acb31304a"
+    }
+  }
+}

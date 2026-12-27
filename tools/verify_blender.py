@@ -2,9 +2,12 @@
 """Replay the Blender examples in isolated, disposable directories."""
 
 import argparse
+import json
+import math
 import shutil
 import subprocess
 import tempfile
+from contextlib import nullcontext
 from pathlib import Path
 
 EXAMPLES = Path(__file__).resolve().parents[1] / "examples"
@@ -120,17 +123,77 @@ def replay(folder):
     run(folder, "check", "--blend", fixed, expect=evidence)
 
 
+def signal_study(folder, renders):
+    # Use the published camera size even when skipping the expensive shading pass.
+    options = ["--blend"] if renders else ["--geometry-only"]
+    run(folder, "scene", "--out", "render", *options, expect=("near-64 ", "far-32 "))
+    actual = json.loads((folder / "render/measurements.json").read_text())
+    published = json.loads((EXAMPLES / "signal/capture.json").read_text())
+
+    def by_view(data):
+        return {(row["view"], row["segments"]): row for row in data["rows"]}
+
+    got, expected = by_view(actual), by_view(published)
+    if got.keys() != expected.keys() or len(got) != len(actual["rows"]):
+        raise SystemExit("Signal study must reproduce each published view once")
+    for k in ("width", "height", "samples"):
+        target = None if k == "samples" and not renders else published[k]
+        if actual[k] != target:
+            raise SystemExit(f"Signal {k}: expected {target}, got {actual[k]}")
+    # Text and bevel tessellation may change across Blender versions.
+    fixed_counts = {r["scene_triangles"] - r["bell_triangles"] for r in got.values()}
+    if len(fixed_counts) != 1 or min(fixed_counts) <= 0:
+        raise SystemExit("Only bell geometry should change between shots")
+    same_version = actual["blender"] == published["blender"]
+    for key, row in got.items():
+        ref = expected[key]
+        if (
+            row["bell_triangles"] != ref["bell_triangles"]
+            or (same_version and row["scene_triangles"] != ref["scene_triangles"])
+            or not math.isclose(row["rim_px"], ref["rim_px"], abs_tol=0.002)
+        ):
+            raise SystemExit(f"Signal geometry differs at {key}: {row}")
+        if renders:
+            png = folder / "render" / f"{key[0]}-{key[1]}.png"
+            if not png.is_file() or png.stat().st_size < 100:
+                raise SystemExit(f"Missing render at {key}")
+    if renders:
+        variants = ("lit", "smooth", "matte", "no-strip")
+        run(folder, "surface", expect=tuple(f"SURFACE {v}" for v in variants))
+        for variant in variants:
+            png = folder / "render/surface" / f"{variant}.png"
+            if not png.is_file() or png.stat().st_size < 100:
+                raise SystemExit(f"Missing hinge render: {variant}")
+        print("  PASS four hinge renders", flush=True)
+    if not same_version:
+        print("  Different Blender version. Skipped exact scene triangle counts.")
+    print("  PASS signal geometry and projected rim errors", flush=True)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
         "--renders",
         action="store_true",
-        help="also render the full radio, enamel preview and gray cards",
+        help="also render the signal station, full radio, enamel preview and gray cards",
+    )
+    parser.add_argument(
+        "--keep",
+        type=Path,
+        metavar="NEW_DIR",
+        help="retain project files and images for visual review in a new directory",
     )
     args = parser.parse_args()
     if not shutil.which("blender"):
         parser.error("Blender 5.x must be on PATH")
-    with tempfile.TemporaryDirectory(prefix="3d-replay-") as tmp:
+    if args.keep:
+        if args.keep.exists():
+            parser.error("--keep requires a new directory")
+        args.keep.mkdir(parents=True)
+        output = nullcontext(args.keep.resolve())
+    else:
+        output = tempfile.TemporaryDirectory(prefix="3d-replay-")
+    with output as tmp:
 
         def copy(folder):
             print(folder.name, flush=True)
@@ -167,6 +230,7 @@ def main():
             run(folder, "build")
             preview = ["--preview"] if args.renders and name == "enamel" else []
             run(folder, "check", *preview, expect=("PASS",))
+        signal_study(copy(EXAMPLES / "signal"), args.renders)
         if args.renders:
             run(copy(EXAMPLES / "calibration"), "cards", expect=("lens70-z2.png",))
             run(

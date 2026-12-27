@@ -1,48 +1,34 @@
-# 3D Agent Skills
+# [![3D Agent Skills](media/banner.webp)](media/)
 
-中文 · [English](README.en.md) · [日本語](README.ja.md)　|　[安装](docs/install.md) · [文档](docs/README.md) · [版本](https://github.com/Boulea7/3d-agent-skills/releases) · [MIT](LICENSE)
+中文 · [English](README.en.md) · [日本語](README.ja.md) · [文档](docs/README.md) · [版本](https://github.com/Boulea7/3d-agent-skills/releases) · [MIT](LICENSE)
 
-让 Codex、Claude Code 和 Antigravity 把一句想法变成可编辑、可复查的 3D 工程。两个独立的 Markdown Skill，按需安装。
+两个独立的 3D Skill，适用于 Codex、Claude Code、Antigravity 和 VS Code Copilot。
 
-| 均匀环境光 | 冷暖定向布光 |
-| :---: | :---: |
-| ![白色环境光下的港口收音机](examples/radio/10.png) | ![同一台收音机在定向布光下的反射与阴影](examples/radio/11.png) |
+**[brief-3d](skills/brief-3d/SKILL.md)**　把“雨后的海岸信号站”写成 Blender 提示词。告诉我从桥头、扶手旁和门内各看什么。
 
-看提手的亮边和湿石上的反光。两张图只改了布光，几何、材质、相机和曝光相同。[复现这组 Blender 实验](examples/radio/) · [查看背面](examples/radio/rear.png)
-
-下载源码后，打开 `examples/radio/index.html` 可离线拖动对比。
+**[build-3d](skills/build-3d/SKILL.md)**　按提示词做可编辑工程。远看认得出屋顶喇叭，近看卷边映着天光。简化后重拍同一镜头。
 
 ## 安装
 
 ```sh
 git clone https://github.com/Boulea7/3d-agent-skills.git
 cd 3d-agent-skills
-python3 install.py codex --dry-run
 python3 install.py codex
 python3 install.py codex --check
 ```
 
-可将 `codex` 换成 `claude`、`antigravity` 或 `all`。加 `--project 项目路径` 限定工程，加 `--skill build-3d` 只装一个。
+也可[下载精简包](https://github.com/Boulea7/3d-agent-skills/releases/latest/download/3d-agent-skills-lite.zip)，解压后运行最后两行。把 `codex` 换成 `claude`、`antigravity`、`copilot` 或 `all` 选择客户端。[项目安装与升级](docs/install.md)
 
-安装只用 Python 3 标准库，遇到同名冲突会停止。复现 Blender 示例需要 5.x。[安装与升级](docs/install.md)
+## 喇叭口需要多少段？
 
-## 直接试用
+| 远景 · 32 段 | 近景 · 64 段 |
+| :---: | :---: |
+| ![信号站的屋顶、天线和喇叭](examples/signal/far-32.webp) | ![黄铜卷边、氧化痕迹和红色支架](examples/signal/near-64.webp) |
 
-**[brief-3d](skills/brief-3d/SKILL.md) · 只写提示词**
+两张都是 Blender 实渲。把近景喇叭口也降到 [32 段](examples/signal/near-32.webp)，卷边偏差会从 0.32 增至 1.28 像素。[下载离线对照页](https://github.com/Boulea7/3d-agent-skills/releases/latest/download/signal-station.html)，切换距离、法线、粗糙度和灯光，或[自己渲染](examples/signal/)。
 
-> 把“雨后港口的收音机”写成给 Blender Agent 的任务书。保留橙色提手，标出猜测的尺寸。每一步给一个检查和失败后的修法。只返回提示词。
+- **提高画面质量**　[从分镜到性能](docs/workshop/quality.md) · [布光对照](examples/radio/) · [短提示词](docs/prompt-cards.md)
+- **核对来源**　[原视频](docs/video.md) · [模型与论文](docs/research/models.md) · [社区讨论](docs/research/community.md)
+- **比较模型**　[多任务评测](docs/cross-task-evaluation.md) · [五条公开记录](docs/research/real-runs.md) · [本地验证](CONTRIBUTING.md)
 
-**[build-3d](skills/build-3d/SKILL.md) · 建模、修改或复核**
-
-> 按任务书建模。先从侧面量提手净空，再用后视图检查接缝。保存可编辑工程，重开后报告实测值、证据和没测的部分。
-
-## 继续探索
-
-| 想做什么 | 从哪开始 |
-| --- | --- |
-| 排查塑料感、漂浮和背面缺失 | [提示词卡](docs/prompt-cards.md) · [故障诊断](docs/diagnosis.md) · [8 组 Blender 失败样本](examples/blender-failures/) |
-| 重跑材质、镜头和交付实验 | [搪瓷门牌](examples/enamel/) · [焦距对照](examples/calibration/) · [GLB 回读](examples/export-audit/) |
-| 比较模型 | [评测方法](docs/evaluation.md) · [桌灯](examples/blender-tasks/desk-lamp/) · [相机与灯光](examples/blender-tasks/camera-lighting/) |
-| 查原始证据 | [视频核查](docs/video.md) · [模型与论文](docs/research/models.md) · [五条公开运行记录](docs/research/real-runs.md) |
-
-公开记录只覆盖一道题，未验证可编辑工程。跨任务示例使用合成数据。[本地验收与贡献](CONTRIBUTING.md)
+公开记录仅覆盖一题，未核验可编辑工程。跨任务示例使用合成数据。

@@ -1,6 +1,6 @@
 # 安装与验收
 
-在解压或克隆后的目录运行。安装器只复制两个 Markdown 文件夹，使用 Python 3 标准库，不联网、不启动服务。运行 Blender 样例需要另装 Blender。
+在解压或克隆后的目录运行。安装器只复制所选 Skill 的 Markdown 文件夹，使用 Python 3 标准库，不联网、不启动服务。运行 Blender 样例需要另装 Blender。
 
 ```sh
 python3 install.py all --dry-run
@@ -13,8 +13,11 @@ python3 install.py all --check
 | [Codex](https://developers.openai.com/codex/skills/) · `codex` | `~/.agents/skills/` | `.agents/skills/` |
 | [Claude Code](https://code.claude.com/docs/en/skills) · `claude` | `~/.claude/skills/` | `.claude/skills/` |
 | [Antigravity](https://antigravity.google/docs/skills/) · `antigravity` | `~/.gemini/config/skills/` | `.agents/skills/` |
+| [VS Code Copilot](https://code.visualstudio.com/docs/agents/reference/agent-skills-reference#skill-locations) · `copilot` | `~/.copilot/skills/` | `.github/skills/` |
 
-要给已有项目装一个 Skill，用 `python3 install.py all --project /path/to/project --skill build-3d`，把路径换成实际项目根目录。Codex 和 Antigravity 在项目内共用同一份。手动安装时复制完整目录，保留 `references/`。
+`all` 安装到表中所有位置，项目内的共用目录只写一次。只需要部分客户端时可列出多个，例如 `python3 install.py codex claude`。已读取 `~/.agents/skills/` 的客户端可以复用 `codex` 的安装。
+
+要给已有项目装一个 Skill，用 `python3 install.py all --project /path/to/project --skill build-3d`，把路径换成实际项目根目录。手动安装时复制完整目录，保留 `references/`。
 
 ## 验证实际入口
 

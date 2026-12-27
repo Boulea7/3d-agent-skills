@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>信号站 · 3D Agent Skills</title>
+<style>
+  * { box-sizing:border-box }
+  :root { --ink:#122d35; --mute:#4b6568; --brick:#b3391c; --line:#bdc9c4 }
+  body { margin:0; background:#f7f6ef; color:var(--ink); font:16px/1.5 system-ui,sans-serif }
+  main { width:min(94%,1260px); margin:auto }
+  header, footer, .label { display:flex; justify-content:space-between; gap:.6rem; align-items:center }
+  header { border-bottom:1px solid var(--line); padding:18px 0; margin-bottom:24px }
+  header b { letter-spacing:-.03em; font-size:19px }
+  header b span { color:var(--brick) }
+  select, button { font:inherit; color:inherit; cursor:pointer; background:transparent; border:1px solid var(--line); border-radius:6px }
+  select { padding:6px 10px; font-size:14px }
+  h1 { font-size:clamp(25px,2.8vw,42px); line-height:1.18; margin:0 0 22px; letter-spacing:-.04em }
+  article { display:grid; grid-template-columns:minmax(0,1fr) minmax(316px,32%); gap:32px; align-items:center }
+  figure { margin:0 }
+  #frame { display:block; width:100%; height:auto; border-radius:6px }
+  figcaption, footer, .label, dt { font-size:14px; color:var(--mute) }
+  figcaption { margin-top:12px }
+  .switch { display:grid; grid-auto-columns:1fr; grid-auto-flow:column; gap:6px; margin:5px 0 14px }
+  button { font-size:16px; font-weight:600; padding:8px 4px }
+  button:hover { border-color:var(--brick) }
+  button[aria-pressed=true] { background:var(--ink); border-color:var(--ink); color:white }
+  #segments [aria-pressed=true] { background:var(--brick); border-color:var(--brick) }
+  :focus-visible { outline:3px solid #1765bf; outline-offset:2px }
+  dl { display:flex; justify-content:space-between; gap:6px; border-block:1px solid var(--line); padding:13px 0; margin:20px 0 }
+  dd { font:600 clamp(17px,1.7vw,23px)/1.4 ui-monospace,monospace; margin:3px 0 0; letter-spacing:-.055em }
+  dt { font-size:13px }
+  #error { color:var(--brick) }
+  .strip { position:relative; overflow:hidden; aspect-ratio:5/1; border-radius:3px; background:#c7d2d2 }
+  .strip img { position:absolute; left:50%; top:50%; width:475%; transform:translate(-63%, -17.3%) }
+  aside.far img { width:1320%; transform:translate(-53.1%, -27.25%) }
+  .strip span { position:absolute; bottom:0; left:0; background:#102a34ee; color:white; padding:2px 8px; font:13px/1.3 ui-monospace,monospace }
+  .strip + .strip { margin-top:4px }
+  .label { margin-bottom:5px }
+  footer { flex-wrap:wrap; border-top:1px solid var(--line); margin:24px 0; padding-top:15px; font-size:13px }
+  details { margin:20px 0 42px; padding:16px 0; border-block:1px solid var(--line) }
+  summary { font-size:clamp(20px,2.1vw,30px); font-weight:650; cursor:pointer; letter-spacing:-.02em }
+  .study { display:grid; grid-template-columns:minmax(0,576px) 1fr; gap:32px; align-items:center; margin:18px 0 6px }
+  #hinge { display:block; width:100%; height:auto; border-radius:6px }
+  #variants { grid-template:repeat(2,auto)/repeat(2,minmax(0,1fr)); grid-auto-flow:row }
+  #variants button { padding:10px 5px }
+  #observation { min-height:4.5em; margin:14px 0 0 }
+  @media(max-width:1000px) {
+    .study { grid-template-columns:minmax(0,1.2fr) minmax(0,1fr); gap:20px }
+  }
+  @media(max-width:820px) {
+    main { width:min(92%,620px) }
+    article, .study { grid-template-columns:1fr; gap:17px }
+    header { padding:10px 0; margin-bottom:14px }
+    h1 { margin-bottom:14px }
+    button { padding:10px 0 }
+    figcaption { margin-top:6px }
+    dl { margin:14px 0; padding:9px 0 }
+  }
+  @media(max-width:355px) { dt {font-size:11px} dd {font-size:16px} }
+</style>
+<main>
+  <header>
+    <b>3D Agent Skills <span>／ 07</span></b>
+    <select id="lang" aria-label="Language">
+      <option value="zh">中文</option><option value="en">English</option><option value="ja">日本語</option>
+    </select>
+  </header>
+  <h1 data-k="title"></h1>
+  <article>
+    <figure>
+      <img id="frame" width="1024" height="768" alt="">
+      <figcaption data-k="tip"></figcaption>
+    </figure>
+    <aside>
+      <div class="label" id="where" data-k="view"></div>
+      <div class="switch" id="views" role="group" aria-labelledby="where">
+        <button data-k="near" aria-pressed="true"></button>
+        <button data-k="far" aria-pressed="false"></button>
+      </div>
+      <div class="label" id="count" data-k="segments"></div>
+      <div class="switch" id="segments" role="group" aria-labelledby="count">
+        <button aria-pressed="true">16</button><button aria-pressed="false">32</button>
+        <button aria-pressed="false">64</button><button aria-pressed="false">192</button>
+      </div>
+      <dl aria-live="polite" aria-atomic="true">
+        <div><dt data-k="bell"></dt><dd id="part"></dd></div>
+        <div><dt data-k="total"></dt><dd id="scene"></dd></div>
+        <div><dt data-k="rim"></dt><dd id="error"></dd></div>
+      </dl>
+      <div class="label" data-k="crop"></div>
+      <div class="strip"><img id="detail" alt=""><span id="choice"></span></div>
+      <div class="strip"><img id="reference" alt=""><span>192</span></div>
+    </aside>
+  </article>
+  <footer>
+    <span>Blender 5.3.1 · Cycles CPU · 1024 × 768</span>
+    <span data-k="limit"></span>
+  </footer>
+  <details open>
+    <summary data-k="question"></summary>
+    <div class="study">
+      <figure>
+        <img id="hinge" width="576" height="396" alt="">
+        <figcaption>Blender 5.3.1 · Cycles CPU · 576 × 396</figcaption>
+      </figure>
+      <div>
+        <div id="isolate" class="label" data-k="isolate"></div>
+        <div class="switch" id="variants" role="group" aria-labelledby="isolate">
+          <button data-k="base" aria-pressed="true"></button>
+          <button data-k="smooth" aria-pressed="false"></button>
+          <button data-k="matte" aria-pressed="false"></button>
+          <button data-k="strip" aria-pressed="false"></button>
+        </div>
+        <p id="observation" aria-live="polite"></p>
+      </div>
+    </div>
+  </details>
+  <noscript>Enable JavaScript to compare the renders.</noscript>
+</main>
+<script>
+const words = {
+  zh: {
+    title:"喇叭口需要多少段？", view:"观察距离", near:"近看喇叭", far:"远看站房", segments:"圆周分段",
+    tip:"先看卷边的亮线，再换到远景。最少用多少段，你才看不出折角？",
+    bell:"喇叭壳三角面", total:"全场景三角面", rim:"卷边偏差 (px)", crop:"卷边放大 · 下图固定为 192 段",
+    question:"同一颗螺母，反光为什么变了？", isolate:"每次和原图对比，只改一项",
+    base:"原图", smooth:"关掉凹凸", matte:"粗糙度 0.58", strip:"关掉条形灯",
+    notes:[
+      "看黄铜螺母的右上角。让条形灯映在边缘，留意亮暗交界的细纹。",
+      "断开黄铜的凹凸法线。反光里的细小起伏消失，六角轮廓还在。",
+      "把黄铜的粗糙度改为常数 0.58，保留凹凸。倒影变宽，明暗过渡更柔和。",
+      "材质恢复原样，只关条形灯。黄铜暗了，钢垫圈也映出了原来的天空。"
+    ],
+    limit:"偏差按原图像素计算。三角面数不能预测帧率。"
+  },
+  en: {
+    title:"How round should the horn be?", view:"Camera", near:"Close-up", far:"Station", segments:"Segments around the rim",
+    tip:"Follow the bright rim, then step back. How few segments can you use before corners show?",
+    bell:"Bell triangles", total:"Scene triangles", rim:"Rim error (px)", crop:"Rim detail · 192 segments below",
+    question:"Same nut, different reflections. What changed?", isolate:"Compare one change at a time with the original",
+    base:"Original", smooth:"Bump off", matte:"Roughness 0.58", strip:"Strip light off",
+    notes:[
+      "Look at the upper right of the brass nut. A strip light reveals ripples at the edge of its reflection.",
+      "Disconnect the brass bump input. The reflection smooths out while the hexagonal outline stays put.",
+      "Set brass roughness to 0.58 and keep the bump. The reflection spreads and the transition softens.",
+      "Restore the material and turn off only the strip light. The brass darkens and the steel washer reflects the sky again."
+    ],
+    limit:"Error uses source pixels. Triangle counts do not predict FPS."
+  },
+  ja: {
+    title:"ホーンの縁は何分割で丸く見える？", view:"カメラ", near:"ホーンの近景", far:"信号所の遠景", segments:"円周の分割数",
+    tip:"縁の光に注目し、遠景に切り替えてみましょう。何分割まで減らすと角が見えますか。",
+    bell:"ホーンの三角形数", total:"全体の三角形数", rim:"縁の誤差 (px)", crop:"縁の拡大図 · 下段は192分割で固定",
+    question:"同じナットでも、なぜ反射が変わる？", isolate:"元の画像と比べて、変えるのは一つだけ",
+    base:"元の画像", smooth:"バンプなし", matte:"粗さ 0.58", strip:"補助光なし",
+    notes:[
+      "真鍮の六角ナットの右上に注目。細長い照明を映すと、明暗の境目に小さなうねりが見えます。",
+      "真鍮のバンプを外すと、反射のうねりが消えます。六角形の輪郭は変わりません。",
+      "バンプを残して真鍮の粗さを 0.58 に固定。反射が広がり、明暗の境目が柔らかくなります。",
+      "材質を元に戻し、細長い補助光だけを消します。真鍮は暗くなり、鋼の座金に空が映ります。"
+    ],
+    limit:"誤差は元画像のピクセル単位です。三角形数だけでは描画速度を判断できません。"
+  }
+};
+// Segments, bell and scene triangles, near/far rim error, lossless renders.
+const rows = [
+  [16, 1984, 58592, 5.077, 0.928, "near-16.webp", "far-16.webp"],
+  [32, 3968, 60576, 1.278, 0.232, "near-32.webp", "far-32.webp"],
+  [64, 7936, 64544, 0.320, 0.058, "near-64.webp", "far-64.webp"],
+  [192, 23808, 80416, 0.036, 0.006, "near-192.webp", "far-192.webp"]
+];
+const $ = id => document.getElementById(id);
+const lang = $("lang");
+const browser = navigator.language.split("-")[0];
+lang.value = Object.hasOwn(words, browser) ? browser : "zh";
+const surfaces = ["lit.webp", "smooth.webp", "matte.webp", "no-strip.webp"];
+let view = 0, index = 0, variant = 0;
+function showHinge() {
+  const t = words[lang.value];
+  $("hinge").src = surfaces[variant];
+  $("hinge").alt = t.question + " · " + $("variants").children[variant].textContent;
+  $("observation").textContent = t.notes[variant];
+}
+function show() {
+  const row = rows[index], t = words[lang.value];
+  document.querySelector("aside").classList.toggle("far", view === 1);
+  $("frame").alt = (view ? t.far : t.near) + " · " + t.segments + " " + row[0];
+  $("frame").src = $("detail").src = row[5 + view];
+  $("reference").src = rows[3][5 + view];
+  $("choice").textContent = row[0];
+  $("part").textContent = row[1].toLocaleString(lang.value);
+  $("scene").textContent = row[2].toLocaleString(lang.value);
+  $("error").textContent = row[3 + view].toFixed(3);
+}
+function translate() {
+  const t = words[lang.value];
+  document.documentElement.lang = lang.value;
+  document.title = t.title + " · 3D Agent Skills";
+  for (const el of document.querySelectorAll("[data-k]")) el.textContent = t[el.dataset.k];
+  show();
+  showHinge();
+}
+for (const group of document.querySelectorAll(".switch")) {
+  const buttons = [...group.children];
+  buttons.forEach((button, i) => button.addEventListener("click", () => {
+    for (const b of buttons) b.setAttribute("aria-pressed", b === button);
+    if (group.id === "variants") {
+      variant = i;
+      showHinge();
+      return;
+    }
+    if (group.id === "views") view = i;
+    else index = i;
+    show();
+  }));
+}
+lang.addEventListener("change", translate);
+translate();
+</script>
+</html>

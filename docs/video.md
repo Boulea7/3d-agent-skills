@@ -20,7 +20,7 @@
 | [01:55](https://www.bilibili.com/video/BV1HSSszSEeg/?t=115) | 紫蓝法线、粗糙度、底色和金属度依次叠上去，亮带扫过同一处缺口。近看掉漆边、扣件、裂纹和湿斑。 | 记一处磨穿漆的坐标，看各通道是否在该变的地方改变。色彩空间、UV 和切线方向需要自己核对。[材料实验](workshop/materials.md) |
 | [02:17](https://www.bilibili.com/video/BV1HSSszSEeg/?t=137) | 褶皱、印花、针织物、毯边和木纹出现，卧室叠字计数与前面相同。墙、被面和床下明度仍相近。 | 贴图能画出纤维感。侧逆光近看轮廓才能判断边缘需不需要真实绒毛。 |
 | [02:34](https://www.bilibili.com/video/BV1HSSszSEeg/?t=154) | 图上标 136–176 有 80% 像素，0–64 占 0.08%。随后地下室的亮斑被简化成绿球上的白点。 | 显示变换、亮度定义、采样区域不明。先找丢失的结构，再看直方图。 |
-| [02:40](https://www.bilibili.com/video/BV1HSSszSEeg/?t=160) | 2003 年论文图 2 中，相同球面换三种照明，房间和窗户给了高光可辨认的边界。 | 为要表现的表面找可反射的明暗结构。明亮矩形有时就够用。[论文与局限](research/perception.md) |
+| [02:40](https://www.bilibili.com/video/BV1HSSszSEeg/?t=160) | 2003 年论文图 2 中，相同球面换三种照明，房间和窗户给了高光可辨认的边界。 | 为要表现的表面找可反射的明暗结构。明亮矩形有时就够用。[论文与局限](research/perception.md) · [开关条形灯实测](../examples/signal/#一颗黄铜螺母三种改法) |
 | [02:58](https://www.bilibili.com/video/BV1HSSszSEeg/?t=178) | 靶场代码里的半球光与环境光强度都是 1.2。其后是几段电影和摄影师 Roger Deakins。 | [半球光](https://threejs.org/docs/pages/HemisphereLight.html)根据朝向渐变，[环境光](https://threejs.org/docs/pages/AmbientLight.html)均匀补亮，两者都不投影。顾问身份可查，片中授课顺序未查实。 |
 | [03:15](https://www.bilibili.com/video/BV1HSSszSEeg/?t=195) | 两行代码被注释，球背面变暗，地上出现方向性阴影。球色与黑位也在切换。 | 删掉补光不会生成一盏主灯。检查主光、投影物、接影面和阴影设置是否已经存在。 |
 | [03:26](https://www.bilibili.com/video/BV1HSSszSEeg/?t=206) | 卧室预览另有半球补光 1.45、主光 1.0。切换自定义 `giScale` 后窗外亮，屋内冷，深处沉下去。 | 变量名不能说明是否做了多次反弹。用白墙与有色挡板分别试验遮挡和渗色。 |
@@ -31,6 +31,8 @@
 | [04:14 至片尾](https://www.bilibili.com/video/BV1HSSszSEeg/?t=254) | 白色积木表面又出现痕迹和方向光。约 04:30 后终端提出底模粗、想省去繁复贴图灯光怎么办，最后仅预告后续。 | 简介点名风格化。下节是本仓库的推演，不把推演记到作者名下。 |
 
 ## 第二次看，追问片中没做完的实验
+
+把最后的问题换成一个可试的选择。给同一只喇叭加一层细凹凸，或把圆周从 16 段变成 64 段，哪一种能把折角磨圆？先看[实渲的轮廓](../examples/signal/)，再沿着[桥上的三个视角](workshop/quality.md)安排表面、灯光和环境。
 
 - **常量也可以正确。** 一块洁净涂漆金属的遮蔽面可以保持均一。露底时才沿损伤位置换成金属响应。程序纹理、顶点色、贴花和位图都有用途。[一条原片评论](https://www.bilibili.com/video/BV1HSSszSEeg/#reply328022542272)称自己的 GPT‑6.3 已会写程序法线。它提醒我们检查实际节点和结果。它没有给出成功率。
 - **氛围光要有来处。** 冷暖只是可以选择的对比之一。阴天可用单色天光、窄窗、暗墙和一处高反射金属建立层次。雨雾还要交代风向、遮蔽物、排水和时间。[打光与天气](workshop/lighting.md)

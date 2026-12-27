@@ -10,7 +10,13 @@ from pathlib import Path
 
 SOURCE = Path(__file__).resolve().parent / "skills"
 NAMES = ("brief-3d", "build-3d")
-CLIENTS = {"codex": ".agents", "claude": ".claude", "antigravity": ".gemini/config"}
+# User and project roots respectively. Shared project roots are installed once.
+CLIENTS = {
+    "codex": (".agents", ".agents"),
+    "claude": (".claude", ".claude"),
+    "antigravity": (".gemini/config", ".agents"),
+    "copilot": (".copilot", ".github"),
+}
 
 
 def roots(clients, project):
@@ -18,10 +24,8 @@ def roots(clients, project):
     if not home.is_dir():
         raise ValueError(f"Not a directory: {home}")
     for client in CLIENTS if "all" in clients else clients:
-        folder = CLIENTS[client]
-        if project is not None and client == "antigravity":
-            folder = ".agents"
-        yield home / folder / "skills"
+        personal, local = CLIENTS[client]
+        yield home / (local if project is not None else personal) / "skills"
 
 
 def contents(directory):
