@@ -1,12 +1,13 @@
-# Choose a test for each goal
+# Choose one test
 
-Lock the view and exposure. Change one variable and compare.
+Hold framing, timing and exposure fixed unless testing them.
 
-- **Shape** · Compare small silhouettes. Echo one curve or angle across parts. Check joints in motion, fit in a second section.
-- **Surface** · Sweep a light across the bevel. Keep intact paint dielectric. Vary roughness where hands rub. Check normal orientation and UV scale on import.
-- **Light** · Isolate the key. Restore bounce and check contact shadows before filters.
-- **World** · Stage the route at eye level. Trace rain from source to drain. Let the sky reflect in wet patches. Separate distant values with haze.
-- **Style** · Compare value groups at thumbnail size. Restore only effects that guide attention. Scrub for shimmer.
-- **Cost** · Replay the busiest shot. Time frames on device or renders offline. Compare the same crop after simplifying.
+- **Form** · Check small silhouettes, moving joints and a second section. Model deep ruts and match the collision surface. Use normal maps for shallow tread. Check UV scale and normal direction on import.
+- **Surface** · Scale procedural noise to the grain. Sweep a light across a roughness map to compare wet and dry highlights. Keep paint dielectric. Anchor mud masks to struck surfaces.
+- **Light** · Check contact and cast shadows before ambient occlusion. Isolate the key, then restore environment light. Vary light size for soft shadows.
+- **World** · Walk at eye level. Trace rain to drains. Move sideways to test planar reflections against a fixed shoreline. Let canopy gaps shape volumetric light in mist.
+- **Motion** · Emit spray particles at contact. Let airborne drops fall after emission stops. Toggle motion blur. Keep the tracked badge clear as the ground streaks.
+- **Style** · Toggle color grading. Check value groups at thumbnail size and detail in shadows.
+- **Cost** · Time the busiest shot on device or offline. Compare the same crop for shimmer after simplifying.
 
-For independent review, give a fresh agent the brief and unlabeled views. Ask where to improve, then retest. Without vision, report measurements and defer visual judgment.
+For independent review, give a fresh agent the brief and unlabeled views. Retest. Without vision, report measurements only.

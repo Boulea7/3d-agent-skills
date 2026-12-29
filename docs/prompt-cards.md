@@ -1,12 +1,12 @@
 # 一次只提一个目标 · Prompt cards
 
-先填用途、想保留的特征和能验证它的动作。下列每段都能单独用。支持 Skill 时，可在开头点名 `brief-3d` 或 `build-3d`。
+先写哪里需要变、什么要保留、怎么验证。拿不准该改哪一项时，查[拉力赛的 12 个例子](workshop/rally.md)。下列每段都能单独用，可在开头点名 `brief-3d` 或 `build-3d`。
 
 ### 写提示词 · Brief
 
-> 把 [想法] 写成给 [工具] 的短提示词。用 [视角或动作] 表现 [特征]，保留 [约束]。写清交付物和一个验收动作，标明假设。只返回提示词。
+> 把 [想法] 写成给 [工具] 的短提示词。选定 [视角或动作]，写明要改哪里、原因和预期画面。保留 [约束]。附交付物、一个验收动作和假设。只返回提示词。
 
-> Turn [idea] into one prompt for [tool]. Show [feature] through [view or action]. Preserve [constraints]. Name the deliverable, one check and any assumptions. Return only the prompt.
+> Turn [idea] into one prompt for [tool]. In [view or action], say what should change, where and why. Preserve [constraints]. Name the deliverable, one check and any assumptions. Return only the prompt.
 
 ### 建模 · Build
 
@@ -16,9 +16,9 @@
 
 ### 提质 · Refine
 
-> 锁住构图和曝光。移动一块亮板，观察卷边轮廓、漆面高光和细凹凸。只改最影响 [目标] 的一项，给同机位对照。
+> [目标] 看着假。找出最影响观感的一处，指出具体位置和可能原因。固定机位、时刻和曝光，只试一项改动，给同镜头对照。
 
-> Lock framing and exposure. Sweep a bright card across the rim. Inspect the outline, paint highlights and fine relief. Change one thing that improves [goal]. Show matched views.
+> [Subject] looks off. Locate the weakest visual cue and name a likely cause. Test one change with the same camera, timing and exposure. Show matched views.
 
 ### 优化 · Optimize
 

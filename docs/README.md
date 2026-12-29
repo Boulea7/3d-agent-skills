@@ -21,6 +21,6 @@
 
 ## 追溯来源
 
-- **视频与创作**　[原视频逐段核查](video.md) · [摄影与电影](research/film.md) · [视觉感知](research/perception.md)
+- **视频与创作**　[原视频逐段核查](video.md) · [拉力赛的 12 项对照](workshop/rally.md) · [摄影与电影](research/film.md) · [视觉感知](research/perception.md)
 - **示例与讨论**　[提示词原始出处](research/promptsources.md) · [X](research/xvoices.md) · [社区与论坛](research/community.md) · [中文视频](research/cnvideo.md) · [视频案例](research/videos.md)
 - **模型与数据**　[五款模型](research/models.md) · [Astra](research/astra.md) · [Opus](research/opus.md) · [评测论文](research/benchpapers.md) · [基准指标](research/public-benchmark-observations.md) · [公开运行](research/real-runs.md)
